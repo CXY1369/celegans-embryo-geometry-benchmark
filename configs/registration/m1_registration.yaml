@@ -1,0 +1,1304 @@
+schema_version: m1_registration_v1.0.3
+spec_reference: docs/plans/2026-11-24-M1-audit-baselines-eval-spec-v1.0-claude.md
+  (v1.0.3)
+ruling_reference: docs/reviews/2026-11-24-M1-feasibility-1b-merge-claude.md
+status: frozen_m1_v1.0.3
+code_version:
+  commit: 16bc1ed83d5b4ae089c8d47a1a35fdef4dd684c7
+  branch: m1-baselines
+  dirty: false
+environment:
+  python: 3.11.15
+  numpy: 2.4.6
+  scipy: 1.17.1
+  pandas: 3.1.1
+  matplotlib: 3.11.2
+  nibabel: 5.5.0
+  pyyaml: 6.0.4
+  h5py: 3.16.0
+  openpyxl: 3.1.5
+  pytest: 9.2.0
+input_sha256:
+  external/Sample04/Sample04_Stat.csv: 18fe7a28a8bf13dd2b92e28f33bddaa92c5275a0439287fa866e2e7157d5c972
+  external/Sample05/Sample05_Stat.csv: d4a5068424db35338a83c75cc3308b68565b5ce31a6ad2bd34fdb2ae705a8edd
+  external/Sample06/Sample06_Stat.csv: 9e85b6a7741182571f3847d50bd3b916e9802a477feebd9d1b7f5eb0e53d3178
+  external/Sample07/Sample07_Stat.csv: 76ee8060c1f7e30e737fa41b0aac253ba28f502272fb731a3b122f82d21fb85b
+  external/Sample08/Sample08_Stat.csv: 22738eb1b4784609ecf34630a6bf021c644f324fb153ddd3b1bfb9287690e971
+  external/Sample09/Sample09_Stat.csv: da73855e9404863c60764709851ce3b596eeb9aa273750832fcc9e700e550165
+  external/Sample10/Sample10_Stat.csv: 57380b0eb74d359fae469a4ab7f5287694c4a7a626e97bfd18bf075253bc7edd
+  external/Sample11/Sample11_Stat.csv: 0725b46631e7c173bb05aa1c462f85d9c28416aea9b449762a2588c92cfda739
+  external/Sample12/Sample12_Stat.csv: 4cc6f2c36d0686225b7d0ea8dcf19d88dd6ca38d0e00164def55d77bb8b8d996
+  external/Sample13/Sample13_Stat.csv: 3c60e311c414e0c3b1b3db90532cbef476da032d96f2ab332dfa89a0ff2cf7ac
+  external/Sample14/Sample14_Stat.csv: a108a6e85951d76dba9c1d5d78d85945fbe71537d4350d0b2850e72db50b643e
+  external/Sample15/Sample15_Stat.csv: 307f1d1b4b7751244f90464a04227a37af3800c3ea8f63b8f096983182da742d
+  external/Sample16/Sample16_Stat.csv: a95fad57215c0de254961c4300d91005d43407a17ae4966d1cff770750911bcd
+  external/Sample17/Sample17_Stat.csv: 46cebe1cc250bf1a3c006292dd16fc0279f55ae4d703e686224a2737d89f780f
+  external/Sample18/Sample18_Stat.csv: 79bdee5ee1dc0469edf3d439fac3e2fa8e57f0463ebfdcf15ccf1cda6f43e895
+  external/Sample19/Sample19_Stat.csv: 5116a42e440ef3178ab893ab44e5d189041612cb24c2b858fbeba85066fd2014
+  external/Sample20/Sample20_Stat.csv: f555c008929f8bd2029951b71cbb1a6367e18f4c13fd73637b651a2ae99abca6
+  data/derived/cells.csv: 70435d87b0cf9e72a5bad71c504c4aae5ac322f1a9708d01f5205b0b6f88af71
+  data/derived/events.csv: 18ca336fd3978445caf5c2b6f236d6ce37ef51c872fa24edf9421aa4cc688828
+  data/derived/lineage_reference.csv: 5b05578ff96d2214bbb2c9f511b2d8b9943dbf0e528bd056a7141422536efc5c
+  data/derived/sample04_fate_h.json: a5c4c2232a4556f785ba7ce2267d407f805a13d6de2d1e8556207f72e05c3a34
+  data/derived/seg_centroids.csv: 78c4cde0c42e550908e7f16dd965ceb57870c81666248b793cb305517132791a
+  data/derived/trajectories.csv: dd42390f65351bc6bba96742281c34bc778c5d79a946f6307c0255d249a4d853
+  data/derived/transforms/Sample04.json: 4b78a3109ec927696114f0ab74c5ec09b73cb8110796d257e41cd6bf27252555
+  data/derived/transforms/Sample05.json: 7ed869a2f475ee8405e9adafa97a00482e5d7817ea536bbc3d611049b3814702
+  data/derived/transforms/Sample06.json: d17f8f736ef587d26d15f64c77834b85301739c43693a34ce58a1c5b0e3edeca
+  data/derived/transforms/Sample07.json: 64753434bcb27616b740aeeaabc4681d153ee0db8f7d959acfdd015d7117fc93
+  data/derived/transforms/Sample08.json: b5a364d13ecbed55a92e94e9d63bb13c90f46da23fcd32e6889b4904fdf59e27
+  data/derived/transforms/Sample09.json: 060159785c0e5d1671a2d123ea5ca63bbb5fb2d9d00c58d679632d6cc886d24d
+  data/derived/transforms/Sample10.json: fd1736e6c414145c9d8df6223c5cc5380003b77889f6d791bd3f4cf5b8565d60
+  data/derived/transforms/Sample11.json: 1acdaa10d518c6c44d5b1d1d8e99865ee813b6da2c9cec4ff9ab403d2479ac3c
+  data/derived/transforms/Sample12.json: d348b59683b7300de29764a438804a77e45f3473f80063fcade1772cc0789632
+  data/derived/transforms/Sample13.json: d23dccc0bb8c326134f96d38422e3c38a2e6f7494efc21364f9332c8e495c293
+  data/derived/transforms/Sample14.json: f79ff5d2047ba483d76fd6fe7fd87de3061ecf6fd1be2190444df5f64441a7e5
+  data/derived/transforms/Sample15.json: f67548e2bcbd7e60d8f4df2caafa20704db1125def18b2c77398479680e357d4
+  data/derived/transforms/Sample16.json: 853d5e6f7bbf00f6d16044634e6cc5277bed42a332d03b3e014496eec4aca812
+  data/derived/transforms/Sample17.json: 08c99a7c5777622e11d7f71aa51766e7503cae737622e69707e9ccc8c266f0cc
+  data/derived/transforms/Sample18.json: 661a3afe728461a75634077442ce13182a2990ceeb8e023f388027e1a9327d6a
+  data/derived/transforms/Sample19.json: 380d387c55eaf8beb93f40bbe437426ade84a2e795530a66a6627c7a4307dcd1
+  data/derived/transforms/Sample20.json: 7330e31aa717452f242f9fed4443d14d85fe32150cc6c5d722f7bff1c35a2d4b
+coordinate_frames:
+  primary: centered
+  sensitivity: fixed
+  rule: Same-frame fitting and scoring for all baselines, numerator, and denominator
+    R_s; translation only (no rotation).
+  p2_centering: 'P2 uses the same centering as P1: at each stage, the sample and the
+    true embryo are each centered on the centroid of all cells present in both; the
+    error is then computed only on the held-out subtree descendants. Under B1 the
+    centroid of each side is taken over all of its own cells (see b1_protocol.centering).'
+stages:
+  S_min:
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 70
+  - 80
+  - 90
+  - 100
+  - 110
+  - 120
+  - 130
+  - 140
+  - 150
+  - 160
+  - 170
+  - 180
+  - 190
+  - 200
+  frame_tolerance_min: 0.7
+  tie_breaker: smaller_frame_number
+  max_observed_abs_dt_min: 0.6900000000000261
+  primary_aggregation: time_macro_average
+  sensitivity_aggregations:
+    cell_weighted: weighted by test embryo n_cells at each stage
+    early_min:
+    - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+    mid_min:
+    - 70
+    - 80
+    - 90
+    - 100
+    - 110
+    - 120
+    - 130
+    late_min:
+    - 140
+    - 150
+    - 160
+    - 170
+    - 180
+    - 190
+    - 200
+  r_s_centered_um:
+    10: 2.879882226627081
+    20: 2.9498321071246325
+    30: 3.0151254519306105
+    40: 2.834965133715801
+    50: 3.015236909868354
+    60: 3.3143482907901776
+    70: 3.498734120220412
+    80: 3.502976956024812
+    90: 3.8892127224644772
+    100: 3.9704959070206756
+    110: 3.785909170631939
+    120: 3.920333392647642
+    130: 3.950979424841504
+    140: 3.6404130361768834
+    150: 3.3858828442570363
+    160: 3.326950193900697
+    170: 3.1558559221912983
+    180: 3.1356070959233975
+    190: 3.04906653130553
+    200: 3.0074862871139088
+  r_s_fixed_um:
+    10: 3.210968825487578
+    20: 3.3029576604960154
+    30: 3.3706188203624023
+    40: 3.3743973757640298
+    50: 3.5495715216442427
+    60: 4.027075120320222
+    70: 4.099991627803896
+    80: 4.050624564702973
+    90: 4.505725673141489
+    100: 4.534364860125831
+    110: 4.350149291777949
+    120: 4.430851678615484
+    130: 4.70972171326466
+    140: 4.592572431954007
+    150: 4.288849277075801
+    160: 4.319316842972013
+    170: 4.3336554166973595
+    180: 4.303714008532207
+    190: 4.267368458777394
+    200: 4.297959619029664
+  raw_loo_rmse_over_rs_centered:
+    10: 1.0060869251382882
+    20: 0.9632563516867718
+    30: 0.9681953172142446
+    40: 0.9565866382812505
+    50: 0.9752998060310569
+    60: 1.0021628311271684
+    70: 1.0167416428125322
+    80: 1.0124478241529709
+    90: 1.0649003255419962
+    100: 1.0286541376791543
+    110: 0.994625532746416
+    120: 1.0008065055559368
+    130: 1.0449743710961121
+    140: 1.031229035695378
+    150: 1.0317577185972344
+    160: 0.980029169644608
+    170: 0.994833520667128
+    180: 1.0212698816925594
+    190: 0.9907545301969088
+    200: 1.0018687455227024
+  raw_loo_rmse_over_rs_fixed:
+    10: 0.9891079779099533
+    20: 1.0086151524947085
+    30: 0.9788266803439669
+    40: 0.9435200875625919
+    50: 0.9890926063620014
+    60: 0.9661093175083859
+    70: 1.0375115387472036
+    80: 0.9953333195651511
+    90: 1.0178092450059064
+    100: 1.0443877812290876
+    110: 1.0393214906299766
+    120: 1.0519515235454144
+    130: 1.024976772401334
+    140: 0.9792555612863347
+    150: 0.9915195370550219
+    160: 1.0308380947094042
+    170: 1.011542115460744
+    180: 0.9584598269834325
+    190: 0.9743328239798318
+    200: 1.0192372317974803
+splits:
+  loocv_n_folds: 17
+  folds:
+  - fold_id: 0
+    test_embryo: Sample04
+    train_embryos:
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 1
+    test_embryo: Sample05
+    train_embryos:
+    - Sample04
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 2
+    test_embryo: Sample06
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 3
+    test_embryo: Sample07
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 4
+    test_embryo: Sample08
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 5
+    test_embryo: Sample09
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 6
+    test_embryo: Sample10
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 7
+    test_embryo: Sample11
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 8
+    test_embryo: Sample12
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 9
+    test_embryo: Sample13
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 10
+    test_embryo: Sample14
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 11
+    test_embryo: Sample15
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 12
+    test_embryo: Sample16
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 13
+    test_embryo: Sample17
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample18
+    - Sample19
+    - Sample20
+  - fold_id: 14
+    test_embryo: Sample18
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample19
+    - Sample20
+  - fold_id: 15
+    test_embryo: Sample19
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample20
+  - fold_id: 16
+    test_embryo: Sample20
+    train_embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+  holdout_branches_p2:
+    seed: 20261124
+    strata_order:
+    - ABal
+    - ABar
+    - ABpl
+    - ABpr
+    - MS
+    - C
+    - E
+    - D
+    candidates_by_stratum:
+      ABal:
+      - ABalaaa
+      - ABalaap
+      - ABalapa
+      - ABalapp
+      - ABalpaa
+      - ABalpap
+      - ABalppa
+      - ABalppp
+      ABar:
+      - ABaraaa
+      - ABaraap
+      - ABarapa
+      - ABarapp
+      - ABarpaa
+      - ABarpap
+      - ABarppa
+      - ABarppp
+      ABpl:
+      - ABplaaa
+      - ABplaap
+      - ABplapa
+      - ABplapp
+      - ABplpaa
+      - ABplpap
+      - ABplppa
+      - ABplppp
+      ABpr:
+      - ABpraaa
+      - ABpraap
+      - ABprapa
+      - ABprapp
+      - ABprpaa
+      - ABprpap
+      - ABprppa
+      - ABprppp
+      C:
+      - Caa
+      - Cap
+      - Cpa
+      - Cpp
+      D:
+      - Da
+      - Dp
+      E:
+      - Ea
+      - Ep
+      MS:
+      - MSaaa
+      - MSaap
+      - MSapa
+      - MSapp
+      - MSpaa
+      - MSpap
+      - MSppa
+      - MSppp
+    selected_by_stratum:
+      ABal: ABalaap
+      ABar: ABarppp
+      ABpl: ABplaap
+      ABpr: ABprppp
+      C: Caa
+      D: Da
+      E: Ep
+      MS: MSpaa
+    selected_roots:
+    - ABalaap
+    - ABarppp
+    - ABplaap
+    - ABprppp
+    - MSpaa
+    - Caa
+    - Ep
+    - Da
+    founder_summary:
+      AB:
+        cell_instance_frac: 0.07284020327498589
+        cell_instances: 1032
+        eval_stage_frac: 0.0796034654409117
+        eval_stage_instances: 3758
+        n_unique_descendants: 92
+      C:
+        cell_instance_frac: 0.014680971202710334
+        cell_instances: 208
+        eval_stage_frac: 0.01959372153614777
+        eval_stage_instances: 925
+        n_unique_descendants: 14
+      D:
+        cell_instance_frac: 0.015951439864483344
+        cell_instances: 226
+        eval_stage_frac: 0.011247855281831854
+        eval_stage_instances: 531
+        n_unique_descendants: 18
+      E:
+        cell_instance_frac: 0.016798418972332016
+        cell_instances: 238
+        eval_stage_frac: 0.020589294414200682
+        eval_stage_instances: 972
+        n_unique_descendants: 14
+      MS:
+        cell_instance_frac: 0.017363071710897796
+        cell_instances: 246
+        eval_stage_frac: 0.01690355652523883
+        eval_stage_instances: 798
+        n_unique_descendants: 24
+    totals:
+      cell_instance_frac: 0.13763410502540938
+      cell_instances: 1950
+      division_event_frac: 0.13825865002836074
+      division_events_removed: 975
+      eval_stage_frac: 0.14793789319833084
+      eval_stage_instances: 6984
+      n_unique_descendants: 162
+      traj_row_frac: 0.1485528036196371
+      traj_rows: 63170
+      unique_name_frac: 0.13043478260869565
+    subtree_summary:
+      ABalaap:
+        cell_instance_frac: 0.018210050818746472
+        cell_instances: 258
+        division_event_frac: 0.018292682926829267
+        division_events_removed: 129
+        eval_stage_frac: 0.019381897519540767
+        eval_stage_instances: 915
+        founder: AB
+        n_unique_descendants: 26
+        stratum: ABal
+        traj_row_frac: 0.019457430697306908
+        traj_rows: 8274
+      ABarppp:
+        cell_instance_frac: 0.016798418972332016
+        cell_instances: 238
+        division_event_frac: 0.016874645490640952
+        division_events_removed: 119
+        eval_stage_frac: 0.018619331059755554
+        eval_stage_instances: 879
+        founder: AB
+        n_unique_descendants: 14
+        stratum: ABar
+        traj_row_frac: 0.01857086417895004
+        traj_rows: 7897
+      ABplaap:
+        cell_instance_frac: 0.018068887634105024
+        cell_instances: 256
+        division_event_frac: 0.018150879183210438
+        division_events_removed: 128
+        eval_stage_frac: 0.02122476646402169
+        eval_stage_instances: 1002
+        founder: AB
+        n_unique_descendants: 22
+        stratum: ABpl
+        traj_row_frac: 0.021094168885042657
+        traj_rows: 8970
+      ABprppp:
+        cell_instance_frac: 0.019762845849802372
+        cell_instances: 280
+        division_event_frac: 0.019852524106636415
+        division_events_removed: 140
+        eval_stage_frac: 0.02037747039759368
+        eval_stage_instances: 962
+        founder: AB
+        n_unique_descendants: 30
+        stratum: ABpr
+        traj_row_frac: 0.020880170070266865
+        traj_rows: 8879
+      Caa:
+        cell_instance_frac: 0.014680971202710334
+        cell_instances: 208
+        division_event_frac: 0.01474758933635848
+        division_events_removed: 104
+        eval_stage_frac: 0.01959372153614777
+        eval_stage_instances: 925
+        founder: C
+        n_unique_descendants: 14
+        stratum: C
+        traj_row_frac: 0.018954180737284707
+        traj_rows: 8060
+      Da:
+        cell_instance_frac: 0.015951439864483344
+        cell_instances: 226
+        division_event_frac: 0.016023823028927964
+        division_events_removed: 113
+        eval_stage_frac: 0.011247855281831854
+        eval_stage_instances: 531
+        founder: D
+        n_unique_descendants: 18
+        stratum: D
+        traj_row_frac: 0.012113273570440885
+        traj_rows: 5151
+      Ep:
+        cell_instance_frac: 0.016798418972332016
+        cell_instances: 238
+        division_event_frac: 0.016874645490640952
+        division_events_removed: 119
+        eval_stage_frac: 0.020589294414200682
+        eval_stage_instances: 972
+        founder: E
+        n_unique_descendants: 14
+        stratum: E
+        traj_row_frac: 0.020144108212851217
+        traj_rows: 8566
+      MSpaa:
+        cell_instance_frac: 0.017363071710897796
+        cell_instances: 246
+        division_event_frac: 0.01744186046511628
+        division_events_removed: 123
+        eval_stage_frac: 0.01690355652523883
+        eval_stage_instances: 798
+        founder: MS
+        n_unique_descendants: 24
+        stratum: MS
+        traj_row_frac: 0.017338607267493814
+        traj_rows: 7373
+    all_holdout_descendants:
+    - ABalaapa
+    - ABalaapaa
+    - ABalaapaaa
+    - ABalaapaaal
+    - ABalaapaaar
+    - ABalaapaap
+    - ABalaapaapa
+    - ABalaapaapp
+    - ABalaapap
+    - ABalaapapa
+    - ABalaapapp
+    - ABalaapappa
+    - ABalaapappp
+    - ABalaapp
+    - ABalaappa
+    - ABalaappaa
+    - ABalaappap
+    - ABalaappapa
+    - ABalaappapp
+    - ABalaappp
+    - ABalaapppa
+    - ABalaapppaa
+    - ABalaapppap
+    - ABalaapppp
+    - ABalaappppa
+    - ABalaappppp
+    - ABarpppa
+    - ABarpppaa
+    - ABarpppaaa
+    - ABarpppaap
+    - ABarpppap
+    - ABarpppapa
+    - ABarpppapp
+    - ABarpppp
+    - ABarppppa
+    - ABarppppaa
+    - ABarppppap
+    - ABarppppp
+    - ABarpppppa
+    - ABarpppppp
+    - ABplaapa
+    - ABplaapaa
+    - ABplaapaaa
+    - ABplaapaaaa
+    - ABplaapaaap
+    - ABplaapaap
+    - ABplaapaapa
+    - ABplaapaapp
+    - ABplaapap
+    - ABplaapapa
+    - ABplaapapaa
+    - ABplaapapap
+    - ABplaapapp
+    - ABplaapappa
+    - ABplaapappp
+    - ABplaapp
+    - ABplaappa
+    - ABplaappaa
+    - ABplaappap
+    - ABplaappp
+    - ABplaapppa
+    - ABplaapppp
+    - ABprpppa
+    - ABprpppaa
+    - ABprpppaaa
+    - ABprpppaaaa
+    - ABprpppaaap
+    - ABprpppaap
+    - ABprpppaapa
+    - ABprpppaapp
+    - ABprpppap
+    - ABprpppapa
+    - ABprpppapaa
+    - ABprpppapap
+    - ABprpppapp
+    - ABprpppappa
+    - ABprpppappp
+    - ABprpppp
+    - ABprppppa
+    - ABprppppaa
+    - ABprppppaaa
+    - ABprppppaap
+    - ABprppppap
+    - ABprppppapa
+    - ABprppppapp
+    - ABprppppp
+    - ABprpppppa
+    - ABprpppppaa
+    - ABprpppppap
+    - ABprpppppp
+    - ABprppppppa
+    - ABprppppppp
+    - Caaa
+    - Caaaa
+    - Caaaaa
+    - Caaaap
+    - Caaap
+    - Caaapa
+    - Caaapp
+    - Caap
+    - Caapa
+    - Caapaa
+    - Caapap
+    - Caapp
+    - Caappd
+    - Caappv
+    - Daa
+    - Daaa
+    - Daaaa
+    - Daaap
+    - Daap
+    - Daapa
+    - Daapp
+    - Dap
+    - Dapa
+    - Dapaa
+    - Dapap
+    - Dapp
+    - Dappa
+    - Dappaa
+    - Dappap
+    - Dappp
+    - Dapppa
+    - Dapppp
+    - Epl
+    - Epla
+    - Eplaa
+    - Eplap
+    - Eplp
+    - Eplpa
+    - Eplpp
+    - Epr
+    - Epra
+    - Epraa
+    - Eprap
+    - Eprp
+    - Eprpa
+    - Eprpp
+    - MSpaaa
+    - MSpaaaa
+    - MSpaaaaa
+    - MSpaaaaaa
+    - MSpaaaaap
+    - MSpaaaap
+    - MSpaaaapa
+    - MSpaaaapp
+    - MSpaaap
+    - MSpaaapa
+    - MSpaaapaa
+    - MSpaaapap
+    - MSpaaapp
+    - MSpaaappa
+    - MSpaaappp
+    - MSpaap
+    - MSpaapa
+    - MSpaapaa
+    - MSpaapaaa
+    - MSpaapaap
+    - MSpaapap
+    - MSpaapapa
+    - MSpaapapp
+    - MSpaapp
+  heldout_frames_rule: (frame - frame_t0) % 4 == 2 for frame > frame_t0
+endpoints:
+  primary_order:
+  - P1
+  - P2
+  - P3
+  - P4
+  directions:
+    P1: less
+    P2: less
+    P3: less
+    P4: greater
+  P1:
+    reference: R
+    delta_primary: 0.25
+    delta_sensitivity:
+    - 0.1
+    - 0.5
+    guardrail_max_stage_median_excess: 0.4
+    diagnostics:
+    - Delta_L0
+    - mean_vs_mean_RMSE
+  P2:
+    reference: ancestor_extrapolation
+    aggregation_primary: equal_weight_across_8_subtrees
+    aggregation_sensitivity:
+    - cell_pooled
+    - per_subtree
+    - per_founder
+    primary_model_column: C2
+    also_report: C1
+  P3:
+    primary_metric: local_knn_relative_vector_fair_energy_score
+    fallback_metric: full_vector_fair_energy_score
+    reference: L0
+    knn_k: 6
+    knn_graph_rule: Built per fold and stage on same-frame training mean coords; each
+      eval cell present in training connects to min(6, n-1) nearest neighbors; undirected
+      deduplicated edges; eval cells missing from training excluded from graph.
+    secondary_metrics:
+    - full_vector_fair_energy_score
+    - pairwise_distance_rms_um
+  P4:
+    reference: L0
+    contact_threshold_primary_um2: 1.0
+    contact_threshold_sensitivity_um2:
+    - 0.5
+    - 2.0
+    db_grid_um:
+    - 4.0
+    - 4.5
+    - 5.0
+    - 5.5
+    - 6.0
+    - 6.5
+    - 7.0
+    - 7.5
+    - 8.0
+    - 8.5
+    - 9.0
+    - 9.5
+    - 10.0
+    - 10.5
+    - 11.0
+    - 11.5
+    - 12.0
+    - 12.5
+    - 13.0
+    - 13.5
+    - 14.0
+    - 14.5
+    - 15.0
+    - 15.5
+    - 16.0
+    - 16.5
+    - 17.0
+    - 17.5
+    - 18.0
+    - 18.5
+    - 19.0
+    - 19.5
+    - 20.0
+    - 20.5
+    - 21.0
+    - 21.5
+    - 22.0
+    - 22.5
+    - 23.0
+    - 23.5
+    - 24.0
+    - 24.5
+    - 25.0
+    cell_count_bins:
+    - label: <16
+      min_cells: 0
+      max_cells: 15
+    - label: 16-64
+      min_cells: 16
+      max_cells: 64
+    - label: 64-180
+      min_cells: 65
+      max_cells: 180
+    - label: '>180'
+      min_cells: 181
+      max_cells: 1000000000
+    delaunay_qhull_options: QJ
+    eval_node_set_rule: V_eval(e, f) = CD cells at frame f with in_seg == True; Delaunay
+      on ALL generated cells first, filter length <= d_b, then restrict to V_eval
+      x V_eval; blank Stat.csv entries within V_eval x V_eval treated as area 0.
+    also_report:
+    - Jaccard
+    - exact_sign_test
+b1_protocol:
+  definition: founder_identity_known_direction_letters_unknown
+  known_names:
+  - ABa
+  - ABp
+  - EMS
+  - P2
+  - MS
+  - E
+  - C
+  - P3
+  - D
+  - P4
+  fixed_divisions:
+    P1:
+    - EMS
+    - P2
+    EMS:
+    - E
+    - MS
+    P2:
+    - C
+    - P3
+    P3:
+    - D
+    - P4
+  swappable_divisions: all directional divisions (a/p, l/r, d/v) and P4 -> Z2/Z3
+  causal_reveal: true
+  anonymous_key_format: <known_ancestor>.c0/.c1... (e.g. ABa.c1.c0.c0)
+  matching_dp: 'Bottom-up tree DP over all stages in S, always on centered coordinates:
+    at each stage the sample and the true embryo are each centered on all of their
+    own cells (independent of pi). A true (cell, stage) with no counterpart under
+    pi costs 4*R_s(s)^2 with R_s from r_s_centered_um, in both frames. Sample-only
+    cells cost nothing. Tie -> no swap. One pi per (test embryo, sample), reused for
+    P1-P4 and all secondary spatial metrics. The DP asserts that its optimal cost
+    equals the independently recomputed padded cost of its own pi.'
+  missing_true_cell_penalty: '4*R_s(s)^2 per missing true (cell, stage). DP: R_s from
+    r_s_centered_um in both frames. P1/P2 scoring: R_s of the scoring frame. A sample
+    with no matched cell at a stage (for P2: no matched held-out descendant) is scored
+    as fully missing, RMSE = 2*R_s, and is not skipped. A stage is skipped only when
+    the true embryo has no cell to score there (for P2: no held-out descendant present).'
+  centering: Under B1, wherever centering applies (DP, P1, P2, full-vector P3, 90%
+    interval, variance rank; centroid error in the fixed frame), the sample is centered
+    on all of its generated cells and the true embryo on all of its true cells, each
+    side separately and independent of pi. Under B2 output completeness makes this
+    identical to the shared-cell centroid.
+  unmatched_generated_cells: Generated cells not in pi are kept under the key prefix
+    __b1_unmatched__; they enter the P4 Delaunay triangulation, overlap rate, envelope
+    out-of-bounds rate and the all-cell centroid, but never P1/P2/P3 errors.
+  coverage_definition:
+    dp: matched true (cell, stage) / all true (cell, stage)
+    p3: true cells present in all M samples (strict intersection) / true cells, per
+      stage
+    aggregation: 'pooled: for dp, numerators and denominators are each summed over
+      all stages, samples and folds; for p3, each stage already takes the intersection
+      over the M samples, so they are summed over all stages and folds; then divided'
+    threshold_applies_to: dp and p3 pooled values; either below 0.95 -> flagged, not
+      compared side by side with B2
+    stage_macro_and_min_stage: diagnostic only
+    p3_note: local P3 scores an edge when >= 2 samples contain both ends, so its actual
+      participation is higher; the strict-intersection p3 coverage is a conservative
+      lower bound
+  coverage_threshold: 0.95
+  output_completeness: 'Applies to every generator output in both B1 and B2, checked
+    before B1 matching and before any scoring: at every evaluation time each sample
+    contains exactly the expected cell set (B2: true cell names; B1: active_keys),
+    all coordinates are finite, sample_id values are integers whose set is exactly
+    0..M-1, and there are no duplicate (sample_id, t_min rounded to 6 decimals, cell_key)
+    rows; any violation stops the run.'
+  causal_push_interface: start_b1(t0_state, t0_generations, M, seeds); handler.on_event(event);
+    t0_state and t0_generations are passed as copies. M2 implementation review must
+    reject generators that use reflection (inspect, gc, sys._getframe) to reach evaluator
+    state.
+  p2_b1: B1 P2 uses the P2 generators (fitted with held-out descendants removed),
+    outputs keyed by anonymous keys, one DP per sample over all stages, then the penalized
+    P1 formula restricted to held-out descendants. M1 reports L2_pooled_B1 as a diagnostic
+    only (not a feasibility check).
+record_flags:
+  late_unconfirmed_primary: birth_frame >= last_frame - 1 (last 2 frames; 144 divisions)
+  late_unconfirmed_sensitivity: birth_frame >= last_frame - 2 (last 3 frames; 192
+    divisions)
+  fate_conflict: Sample04 fate_H == Death and divided and not late_unconfirmed (Sample05
+    ABalppaapa)
+  qc_anomalies: cycle_min < 5.0 min (Sample05 ABaraaaaapp, ABarapppapa)
+sampling:
+  M_models_and_baselines: 32
+  M_reference_R: 16
+  R_no_duplication: true
+statistics:
+  unit: embryo (n=17)
+  primary_test: exact_sign_flip_wilcoxon_signed_rank
+  zero_method: wilcox (drop exact zeros and report count)
+  tie_rank_method: average
+  multiple_testing: Holm-Bonferroni
+  holm_scope: the 4 primary endpoints in the primary (centered) frame only; fixed-frame
+    P1-P4 are secondary
+  alpha: 0.05
+  bootstrap_resamples: 10000
+  bootstrap_ci_level: 0.95
+baselines:
+  L1:
+    k: 10
+    k_eff_rule: min(10, n_train_in_gen), fallback to gen - 1 if empty
+seeds:
+  master:
+    holdout_branch_selection: 20261124
+    b1_anonymization_base: 20261125
+    sampling_base: 20261126
+    bootstrap: 20261127
+    power_simulation: 20261128
+  generator_indices:
+    L0: 0
+    L1: 1
+    L2: 2
+    ancestor: 3
+    R: 4
+    L0_mean: 5
+    L2_pooled: 6
+  anonymization_seed_rules:
+    training_tables: b1_anonymization_base + 1000 + fold_id
+    test_embryo: b1_anonymization_base
+  new_generator_indices_rule: M2 models take indices from 7 upward, assigned in the
+    M2 task spec and added to this registration
+artifacts:
+  sample_seeds:
+    path: runs/run_m1_baselines/20261125_120540/registration_artifacts/sample_seeds.json
+    sha256: 5a67d5eb7215054c7f736e146cd0e6385953a02b339fe686b33305e09ef81ae3
+  l1_sigmas:
+    path: runs/run_m1_baselines/20261125_120540/registration_artifacts/l1_sigmas.json
+    sha256: 9858eb54b6e0c2faa68aa4474c120886670332316fe2231ee63f86416185c9f3
+  eval_frames:
+    path: runs/run_m1_baselines/20261125_120540/registration_artifacts/eval_frames.json
+    sha256: b4704920dc3cfcd3b9e25c25bdc739473eb6f6a24e8ea8121e2e94f50ec01012
+  power_grid:
+    path: runs/run_m1_baselines/20261125_120540/registration_artifacts/power_grid.json
+    sha256: 83c5c7997e54cf621b3c5567e27f52e50a5f07d9c78784854abdf0117481e159
+  p4_calibration:
+    path: runs/run_m1_baselines/20261125_120540/registration_artifacts/p4_calibration.json
+    sha256: bacdd7f9eb50b47a5ce34bfc137daaa9e3f1a6e2b620fb8303893a75779455e6
+feasibility_checks:
+  all_5_passed: true
+  check_1_p1_baseline_and_R_sanity:
+    check_1a_l0_p1_passed: true
+    check_1b_i_raw_loo_centered_passed: true
+    check_1b_ii_r_phase_centered_passed: true
+    check_1b_ii_r_phase_fixed_passed: true
+    check_1b_ii_r_phase_passed: true
+    criterion: '1a: L0 P1 Wilcoxon p < 0.0125 (Delta < 0.25); 1b-i: centered raw wall-clock
+      LOO median RMSE/R_s in [0.95, 1.10] at all stages (fixed reported only); 1b-ii:
+      both centered and fixed phase-mapped median RMSE_R/R_s in [0.85, 1.10] at all
+      stages'
+    l0_p1_delta_mean: 0.029234515380549792
+    l0_p1_wilcoxon_p: 7.62939453125e-06
+    passed: true
+    post_hoc_note_1b_ii: The 0.85 lower bound in 1b-ii was set post-hoc after inspecting
+      M1 data per docs/reviews/2026-11-24-M1-feasibility-1b-merge-claude.md (v1.0.1)
+      solely as a gross-error guard; it does not affect any primary endpoint hypothesis
+      test.
+    r_phase_centered_max: 1.059944271016697
+    r_phase_centered_min: 0.8899293432841107
+    r_phase_fixed_max: 1.0668277832679847
+    r_phase_fixed_min: 0.8689976508812071
+    raw_loo_centered_max: 1.0649003255419962
+    raw_loo_centered_min: 0.9565866382812505
+    raw_loo_fixed_max_report_only: 1.0519515235454144
+    raw_loo_fixed_min_report_only: 0.9435200875625919
+  check_2_p3_p4_discriminative:
+    criterion: R beats same-frame L0 on P3 (local) AND P4 with one-sided exact Wilcoxon
+      p < 0.0125
+    p3_fallback_to_full_triggered: false
+    p3_full_R_vs_L0_cohen_d: 2.748854115763726
+    p3_full_R_vs_L0_p: 7.62939453125e-06
+    p3_local_R_vs_L0_cohen_d: 2.7484966740962635
+    p3_local_R_vs_L0_diff_mean: -0.045333026975627605
+    p3_local_R_vs_L0_p: 7.62939453125e-06
+    p3_r_vs_l0_abs_diff: 0.045333026975627605
+    p3_reaches_t6_80pct_l2_scale_conservative: false
+    p3_reaches_t6_80pct_r_scale_conservative: true
+    p3_t6_80pct_shift_conservative_l2_scale: 0.07630601716206165
+    p3_t6_80pct_shift_conservative_r_scale: 0.014484674059171258
+    p3_t6_80pct_shift_joint_alt_l2_scale: 0.0713508140950488
+    p3_t6_80pct_shift_joint_alt_r_scale: 0.010516893418248956
+    p4_R_vs_L0_diff_mean: 0.05518204188470741
+    p4_R_vs_L0_p: 7.62939453125e-06
+    p4_reaches_t6_80pct_l2_scale_conservative: true
+    p4_reaches_t6_80pct_r_scale_conservative: true
+    p4_t6_80pct_shift_conservative_l2_scale: 0.019395306712664463
+    p4_t6_80pct_shift_conservative_r_scale: 0.0054038494218776705
+    p4_t6_80pct_shift_joint_alt_l2_scale: 0.01736373385499354
+    p4_t6_80pct_shift_joint_alt_r_scale: 0.0038008960396990125
+    passed: true
+  check_3_p2_discriminative:
+    criterion: R outperforms ancestor extrapolation on holdout subtrees (p < 0.0125)
+    p2_R_vs_ancestor_cohen_d: 10.829092273200013
+    p2_R_vs_ancestor_diff_mean: -1.969333767263431
+    p2_R_vs_ancestor_p: 7.62939453125e-06
+    passed: true
+  check_4_p3_blocks_mean_collapse:
+    criterion: L0_mean significantly worse than L0 on P3 (one-sided p < 0.0125)
+    p3_full_L0_mean_worse_p: 7.62939453125e-06
+    p3_local_L0_mean_vs_L0_diff_mean: 0.17690148182287657
+    p3_local_L0_mean_worse_p: 7.62939453125e-06
+    passed: true
+  check_5_p4_headroom:
+    criterion: Real-nuclei oracle F1 >= 0.80 AND R - L0 >= 0.05 at 1.0 um^2 threshold
+    margin_above_0p05: 0.00518204188470741
+    oracle_f1_mean: 0.8705046737676819
+    passed: true
+    r_minus_l0_f1_mean: 0.05518204188470741
+  rule_version: v1.0.1
+  stop_for_author_decision: false
+power_estimation:
+  alpha: 0.05
+  n_sims: 2000
+  seed: 20261128
+  mde_intervals:
+    P1:
+      l2_scale_mde_80pct_conservative: 0.006968464083723826
+      l2_scale_mde_80pct_joint_alt: 0.006792424774377351
+      mde_interval_conservative:
+      - 0.006942049954102709
+      - 0.006968464083723826
+      mde_interval_joint_alt:
+      - 0.0059072820782538
+      - 0.006792424774377351
+      mean_same_dir_embryos_80pct_conservative: 13.49442807424594
+      mean_same_dir_embryos_80pct_joint_alt: 12.0065
+      r_scale_mde_80pct_conservative: 0.006942049954102709
+      r_scale_mde_80pct_joint_alt: 0.0059072820782538
+    P2:
+      l2_scale_mde_80pct_conservative: 0.10600257338166827
+      l2_scale_mde_80pct_joint_alt: 0.0983175651443635
+      mde_interval_conservative:
+      - 0.10521641257200798
+      - 0.10600257338166827
+      mde_interval_joint_alt:
+      - 0.08558842730946725
+      - 0.0983175651443635
+      mean_same_dir_embryos_80pct_conservative: 12.9975
+      mean_same_dir_embryos_80pct_joint_alt: 12.0195
+      r_scale_mde_80pct_conservative: 0.10521641257200798
+      r_scale_mde_80pct_joint_alt: 0.08558842730946725
+    P3:
+      l2_scale_mde_80pct_conservative: 0.07630601716206165
+      l2_scale_mde_80pct_joint_alt: 0.0713508140950488
+      mde_interval_conservative:
+      - 0.014484674059171258
+      - 0.07630601716206165
+      mde_interval_joint_alt:
+      - 0.010516893418248956
+      - 0.0713508140950488
+      mean_same_dir_embryos_80pct_conservative: 13.998
+      mean_same_dir_embryos_80pct_joint_alt: 13.419007731958763
+      r_scale_mde_80pct_conservative: 0.014484674059171258
+      r_scale_mde_80pct_joint_alt: 0.010516893418248956
+    P4:
+      l2_scale_mde_80pct_conservative: 0.019395306712664463
+      l2_scale_mde_80pct_joint_alt: 0.01736373385499354
+      mde_interval_conservative:
+      - 0.0054038494218776705
+      - 0.019395306712664463
+      mde_interval_joint_alt:
+      - 0.0038008960396990125
+      - 0.01736373385499354
+      mean_same_dir_embryos_80pct_conservative: 14.9375
+      mean_same_dir_embryos_80pct_joint_alt: 14.9735
+      r_scale_mde_80pct_conservative: 0.0054038494218776705
+      r_scale_mde_80pct_joint_alt: 0.0038008960396990125
+source_run_code_version:
+  branch: m1-baselines
+  commit: f5dd08bc58460da0c266def337c70a6045fd632e
+  dirty: false
+source_baselines_run: runs/run_m1_baselines/20261125_120540/m1_baselines_and_power.json

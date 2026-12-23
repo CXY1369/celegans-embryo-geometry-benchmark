@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embryo4d"
+version = "0.1.0"
+description = "M0 data pipeline, registration, lineage events, and QC for Generative Digital 4D Spatiotemporal Embryo of C. elegans"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "h5py",
+    "nibabel",
+    "pyyaml",
+    "matplotlib",
+    "openpyxl",
+    "pytest",
+    "torch==2.15.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: real training or long-running tests"]

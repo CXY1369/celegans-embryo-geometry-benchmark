@@ -1,0 +1,37 @@
+# Copy this file to configs/paths.local.yaml and update paths for your machine.
+# configs/paths.local.yaml is gitignored; raw input data are strictly read-only.
+
+paths:
+  cd_dir: "/path/to/cshaper/CD"
+  dataset_g_dir: "/path/to/Cshaper DataSet G"
+  dataset_h_zip: "/path/to/Cshaper DataSet H/Sample04.zip"
+  standard_ds1_dir: "/path/to/Drive_2026_check"
+  standard_ds1_frame1_mat: "/path/to/Drive_2026_check/WorkSpace_Dataset_1/WorkSpace_Dataset_1.mat"
+  standard_ds1_cellname_mat: "/path/to/Drive_2026_check/WorkSpace_CellName/WorkSpace_CellName.mat"
+  supplementary_data_1_xlsx: "/path/to/Supplemental Information/Supplementary Data 1_Experimental Information of the Wild-Type Embryo Samples Used in this Study.xlsx"
+  supplementary_data_2_xlsx: "/path/to/Supplemental Information/Supplementary Data 2_Timing of Conserved Developmental Landmarks from the 4- to 350-Cell Stages.xlsx"
+  derived_dir: "data/derived"
+  runs_dir: "runs"
+  reports_dir: "docs/reports"
+
+dataset:
+  embryos:
+    - Sample04
+    - Sample05
+    - Sample06
+    - Sample07
+    - Sample08
+    - Sample09
+    - Sample10
+    - Sample11
+    - Sample12
+    - Sample13
+    - Sample14
+    - Sample15
+    - Sample16
+    - Sample17
+    - Sample18
+    - Sample19
+    - Sample20
+  dt_min_group1: 1.390
+  seg_voxel_um: 0.25

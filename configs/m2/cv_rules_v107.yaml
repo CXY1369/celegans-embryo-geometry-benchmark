@@ -1,0 +1,38 @@
+# Frozen U25.1 and U26.1–U26.2 decision thresholds.
+min_improving_folds: 2
+guard:
+  g1: 0.005
+  p3_100_200: 0.005
+  oob: 0.01
+  coverage: 0.03
+net:
+  strong_overlap: -0.30
+  weak_overlap: -0.15
+  ratio_gap: 0.05
+  perp_gap: 0.05
+  tie_rel: 0.10
+replace:
+  overlap_factor: 1.1
+  overlap_floor: 0.020
+  oob_slack: 0.005
+coexist:
+  overlap_factor: 1.05
+  ratio_gap: 0.05
+division:
+  early_window: [0, 10]
+  screen_window: [10, 40]
+  late_window: [100, 200]
+  screen_improvement: 0.05
+  screen_error_slack: 0.02
+  early_error_slack: 0.05
+  early_spacing_slack: 0.01
+  tie_abs: 0.02
+  p3_improvement: 0.005
+reversion:
+  trigger_windows: [[0, 20], [20, 40]]
+  min_strength: 0.3
+  min_samples: 200
+  trigger_gap: 0.03
+  p3_improvement: 0.005
+  gap_reduction: 0.50
+  tie_abs: 0.003

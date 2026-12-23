@@ -1,0 +1,23 @@
+# Derived outputs and local runtime artifacts
+data/
+runs/
+configs/*.local.yaml
+*.nii.gz
+*.mat
+
+# Python & tooling
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# OS metadata
+.DS_Store
+
+# Documents (kept locally, not tracked)
+docs/
+*.docx

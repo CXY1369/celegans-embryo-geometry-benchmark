@@ -1,0 +1,241 @@
+{
+  "source": "CShaper Supplementary Data (Google Drive)",
+  "listed_at": "2026-11-24",
+  "download_url_template": "https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t",
+  "folder_hierarchy": [
+    {
+      "name": "CShaper Supplementary Data (root, per Drive_2026_check/SOURCE.txt)",
+      "folder_id": "1pVhnvvliE_F7tv1zvGtjav_jWuELVbDj"
+    },
+    {
+      "name": "Standard Dataset",
+      "folder_id": "1vuTE5BWH2FPPwBGsoqhCt8WNxgGjk0H5"
+    },
+    {
+      "name": "Standard Dataset 1",
+      "folder_id": "1K8ch4a12CVt_TrOI91GJrDaX8ix8TuhK"
+    }
+  ],
+  "cellname_file": {
+    "file_id": "1nAJF3JPipPzybQF-R-ipTHvofj7Htiow",
+    "filename": "WorkSpace_CellName.mat"
+  },
+  "frames": {
+    "1": {
+      "file_id": "1VFzuIPILzDY8KBfqL2qLLKoq6Yj7XE8v",
+      "filename": "WorkSpace_Dataset_1.mat"
+    },
+    "2": {
+      "file_id": "14DtLyTChFBkcx6uOxx_HssASNMI726ak",
+      "filename": "WorkSpace_Dataset_2.mat"
+    },
+    "3": {
+      "file_id": "1grskRGC2QMWaRXHJazBQ81k70yS2lN1c",
+      "filename": "WorkSpace_Dataset_3.mat"
+    },
+    "4": {
+      "file_id": "1zOvChLZbIWHE5ScBHWgqUOXwLaAOUQKk",
+      "filename": "WorkSpace_Dataset_4.mat"
+    },
+    "5": {
+      "file_id": "1dAoGHFc1SmZE5YDHThaoTiNFC5RT90AZ",
+      "filename": "WorkSpace_Dataset_5.mat"
+    },
+    "6": {
+      "file_id": "1Gg4DNkb_gMYqWxfHveNi64i2fhHl-sVW",
+      "filename": "WorkSpace_Dataset_6.mat"
+    },
+    "7": {
+      "file_id": "1X7gvnSjfm7Fg4qTrN8fFRiFS-XX-pqzP",
+      "filename": "WorkSpace_Dataset_7.mat"
+    },
+    "8": {
+      "file_id": "1_qwSvl5PurUnMdyp9vd_ODc1PGNh-4LZ",
+      "filename": "WorkSpace_Dataset_8.mat"
+    },
+    "9": {
+      "file_id": "1OHxhvxhtBK2c5zU_gJgLFUJbWcJiNFO5",
+      "filename": "WorkSpace_Dataset_9.mat"
+    },
+    "10": {
+      "file_id": "11GoSGY20pXsZwiYxnZ2Oh9i7dumQSJzW",
+      "filename": "WorkSpace_Dataset_10.mat"
+    },
+    "11": {
+      "file_id": "1m8Htydo1ueqe9BOGKzt3FwwRmMSg_GRo",
+      "filename": "WorkSpace_Dataset_11.mat"
+    },
+    "12": {
+      "file_id": "1slEhKJxk5WnUwbOLMKbQwy0qVvxHfdsu",
+      "filename": "WorkSpace_Dataset_12.mat"
+    },
+    "13": {
+      "file_id": "1mrwmMEbkdAn1GASryH7qLp2SS_CVC1Zs",
+      "filename": "WorkSpace_Dataset_13.mat"
+    },
+    "14": {
+      "file_id": "1vj9z_5MuvfP0Kp60d2OC-kNG66rRyPSs",
+      "filename": "WorkSpace_Dataset_14.mat"
+    },
+    "15": {
+      "file_id": "1tmJpTMQNcNFovkwIgK2DxBinv5sy5yFR",
+      "filename": "WorkSpace_Dataset_15.mat"
+    },
+    "16": {
+      "file_id": "1Vd_4y7RVAMs7hRCdEyORt3TwGI7EfSoi",
+      "filename": "WorkSpace_Dataset_16.mat"
+    },
+    "17": {
+      "file_id": "1Vm3gsz5yLmFGjWYc8rWwi24pYuGvprIf",
+      "filename": "WorkSpace_Dataset_17.mat"
+    },
+    "18": {
+      "file_id": "18gVFfKPsDEtJ7xd7xhA_YVQAh2K9suhz",
+      "filename": "WorkSpace_Dataset_18.mat"
+    },
+    "19": {
+      "file_id": "12UG00P3taMl3KwE2vQTq_dXSiGihTVnX",
+      "filename": "WorkSpace_Dataset_19.mat"
+    },
+    "20": {
+      "file_id": "1JxwVz40fKBWqrb6zuCfS2Tv8NzCKdpKN",
+      "filename": "WorkSpace_Dataset_20.mat"
+    },
+    "21": {
+      "file_id": "1ByOdNu5NaQ73yonOKvK-io5W5CXR2SRl",
+      "filename": "WorkSpace_Dataset_21.mat"
+    },
+    "22": {
+      "file_id": "1cWMX-REoj2DDEXWQ3Q35YJcxMFwiagEI",
+      "filename": "WorkSpace_Dataset_22.mat"
+    },
+    "23": {
+      "file_id": "1oEStGVsGeoiKfh29qR9C_kvdKrqDfKdj",
+      "filename": "WorkSpace_Dataset_23.mat"
+    },
+    "24": {
+      "file_id": "1Oy_T0kREQVtVo7gTLYGbo6hnFd0mghsM",
+      "filename": "WorkSpace_Dataset_24.mat"
+    },
+    "25": {
+      "file_id": "1nIogg52WTvsKWBnSf51GZMXnGUpCl071",
+      "filename": "WorkSpace_Dataset_25.mat"
+    },
+    "26": {
+      "file_id": "1QSPhaHvwLER0u94PtIVvGJw4DeVfobTM",
+      "filename": "WorkSpace_Dataset_26.mat"
+    },
+    "27": {
+      "file_id": "13mFORapYrBae87HtmHM1rE0WZT0yDTPp",
+      "filename": "WorkSpace_Dataset_27.mat"
+    },
+    "28": {
+      "file_id": "17KAcjyfdMkEi94LTjoK-sQQ23bhgMgD6",
+      "filename": "WorkSpace_Dataset_28.mat"
+    },
+    "29": {
+      "file_id": "1gPEoPvAU7B1AnJTjWYbGhOjmlYBrjfeu",
+      "filename": "WorkSpace_Dataset_29.mat"
+    },
+    "30": {
+      "file_id": "1Fd2PozMHO5Xl_RjMDxzO3hpSB4vwo2JB",
+      "filename": "WorkSpace_Dataset_30.mat"
+    },
+    "31": {
+      "file_id": "1vVO9dYYUtDRmQC3HhsJZG9Nklu2s_vlJ",
+      "filename": "WorkSpace_Dataset_31.mat"
+    },
+    "32": {
+      "file_id": "133zAYqc26HlyU8eOWEnX-hfMtIlA9Han",
+      "filename": "WorkSpace_Dataset_32.mat"
+    },
+    "33": {
+      "file_id": "1juwm5dOwbS82h7ePzD6M3S70M6EDWRUd",
+      "filename": "WorkSpace_Dataset_33.mat"
+    },
+    "34": {
+      "file_id": "1Wg8CHWxTN0zp9iadXo_GUpuevPfESPsu",
+      "filename": "WorkSpace_Dataset_34.mat"
+    },
+    "35": {
+      "file_id": "1S57fqndJ82N3KEDs147cJhPsJ03sh1p9",
+      "filename": "WorkSpace_Dataset_35.mat"
+    },
+    "36": {
+      "file_id": "1iAEv8aXJaub9bJqC82D-Yribmoj7uVyR",
+      "filename": "WorkSpace_Dataset_36.mat"
+    },
+    "37": {
+      "file_id": "1fIJ3e32LJwuI9TSNSOwyFnLYCO0U4XEu",
+      "filename": "WorkSpace_Dataset_37.mat"
+    },
+    "38": {
+      "file_id": "1iQuP8c6HhzgFPfU0iITIhO7ENCiwSntZ",
+      "filename": "WorkSpace_Dataset_38.mat"
+    },
+    "39": {
+      "file_id": "1UrAU6ElnK8f7Xtz7Z28vV4cumkHAAI9W",
+      "filename": "WorkSpace_Dataset_39.mat"
+    },
+    "40": {
+      "file_id": "1QiP8TnmEHjx-nr6MQHX8gHIUWAdTHqJ4",
+      "filename": "WorkSpace_Dataset_40.mat"
+    },
+    "41": {
+      "file_id": "1OmfHYZIci20CZO4R6ZZu1AbgjTLlOxhQ",
+      "filename": "WorkSpace_Dataset_41.mat"
+    },
+    "42": {
+      "file_id": "1FaHizx8U3qHHjqhwEQ3FJibu3ILMXRu-",
+      "filename": "WorkSpace_Dataset_42.mat"
+    },
+    "43": {
+      "file_id": "1T1kJBRwiQulZ3P1PPEWPrZ2sd0oeXaI_",
+      "filename": "WorkSpace_Dataset_43.mat"
+    },
+    "44": {
+      "file_id": "1hJIFtG6JuhIUa_FGF6OoyEyrFj1KLDQ8",
+      "filename": "WorkSpace_Dataset_44.mat"
+    },
+    "45": {
+      "file_id": "1Unz_boDZLZHUfUV4-Mk74YBgpciqyaMj",
+      "filename": "WorkSpace_Dataset_45.mat"
+    },
+    "46": {
+      "file_id": "1r-bpPhjWnKEJ2-3LBSAxH3kG28YppiWM",
+      "filename": "WorkSpace_Dataset_46.mat"
+    },
+    "47": {
+      "file_id": "17AATOGzyIv2anJwjoxC7s_R89rCKuuDl",
+      "filename": "WorkSpace_Dataset_47.mat"
+    },
+    "48": {
+      "file_id": "1tNH7LnSbPL96tPg3UObe6wuFQggE0FK2",
+      "filename": "WorkSpace_Dataset_48.mat"
+    },
+    "49": {
+      "file_id": "1kE1XFQ-PkiQubIwLM8F5sUTH5KoKR0MX",
+      "filename": "WorkSpace_Dataset_49.mat"
+    },
+    "50": {
+      "file_id": "11bVYm1YOwWGNXTwhxljBXNpnEBzW5Anv",
+      "filename": "WorkSpace_Dataset_50.mat"
+    },
+    "51": {
+      "file_id": "1p7PiYBIYt-JtUNu_pBvFM2lIZRd-Owu8",
+      "filename": "WorkSpace_Dataset_51.mat"
+    },
+    "52": {
+      "file_id": "1Fq5-J8YlZJ3QIl37udnDd589OVKBJpo_",
+      "filename": "WorkSpace_Dataset_52.mat"
+    },
+    "53": {
+      "file_id": "1ErWLq_A9YAHqUjBul3l1PMwayQldsYG8",
+      "filename": "WorkSpace_Dataset_53.mat"
+    },
+    "54": {
+      "file_id": "1G5kAFm-KLKmKK-_9cHyzA5-1nkfG5bQg",
+      "filename": "WorkSpace_Dataset_54.mat"
+    }
+  }
+}
