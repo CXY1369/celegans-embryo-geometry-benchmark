@@ -936,8 +936,8 @@ def unseal(lock_path: Path, lock_sha256: str) -> du.Unsealed:
     return du.issue_unsealed(lock_sha256, MARKER_PATH)
 
 
-def _positive_radii(rs_map):
-    for stage in STAGES_MIN:
+def _positive_radii(rs_map, stages=STAGES_MIN):
+    for stage in stages:
         value = rs_map[stage]
         if not np.isfinite(value) or value <= 0:
             raise ValueError(f"Stage {stage}: R_s must be finite and positive")

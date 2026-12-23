@@ -20,10 +20,10 @@ LENGTH_GRID = (8, 12, 16, 24, 32, 48, 64, 96)
 XYZ = ["ap", "lr", "dv"]
 
 
-def query_share(shares, stage_min, t_eval):
+def query_share(shares, stage_min, t_eval, stages=STAGES_MIN):
     if stage_min is not None:
         return shares[stage_min]
-    return float(np.interp(t_eval, STAGES_MIN, [shares[stage] for stage in STAGES_MIN]))
+    return float(np.interp(t_eval, stages, [shares[stage] for stage in stages]))
 
 
 def _lookup(gen, cell, time, birth, division, founder, generation):
@@ -47,6 +47,7 @@ def _kernel(distances, ell):
 class L0CorrGenerator(L0CausalGenerator):
     def __init__(
         self, structure: str, inflate: bool = False, fixed_params: dict | None = None, audit: list | None = None,
+        *, stages=STAGES_MIN,
     ) -> None:
         if structure not in {"none", "kernel", "linear"}:
             raise ValueError(f"unknown correlation structure: {structure!r}")
@@ -54,18 +55,24 @@ class L0CorrGenerator(L0CausalGenerator):
         self.structure = structure
         self.inflate = inflate
         self.fixed_params = fixed_params
+        self.stages = tuple(stages)
+
+    def __setstate__(self, state) -> None:
+        self.__dict__.update(state)
+        # Previously frozen Du fits predate configurable stages.
+        self.__dict__.setdefault("stages", STAGES_MIN)
 
     def fit(self, train_tables, registration, mode, frame) -> None:
         super().fit(train_tables, registration, mode, frame)
         diagnostics = {}
         if self.structure == "none":
-            params = {"share": dict.fromkeys(STAGES_MIN, 0.0), "ell": None}
+            params = {"share": dict.fromkeys(self.stages, 0.0), "ell": None}
         elif self.fixed_params is not None:
             params = self.fixed_params
         else:
-            params, diagnostics = estimate_corr_params(self, train_tables, self.structure)
-        if set(params["share"]) != set(STAGES_MIN):
-            raise ValueError("corr_params share keys must match STAGES_MIN")
+            params, diagnostics = estimate_corr_params(self, train_tables, self.structure, stages=self.stages)
+        if set(params["share"]) != set(self.stages):
+            raise ValueError("corr_params share keys must match configured stages (STAGES_MIN by default)")
         self.corr_params = {"share": dict(params["share"]), "ell": params["ell"]}
         if self.audit is not None:
             self.audit.append({
@@ -95,7 +102,7 @@ class L0CorrGenerator(L0CausalGenerator):
             for cell in active:
                 cached_params[time, cell] = lookup_query(self, inputs, time, cell)
         queries = [
-            (time, active, query_share(self.corr_params["share"], stage, time))
+            (time, active, query_share(self.corr_params["share"], stage, time, stages=self.stages))
             for stage, _, time, active in inputs.eval_schedule
         ]
 
@@ -160,9 +167,9 @@ def _empirical_moments(chols, residuals):
     return (white @ white.T) / 3
 
 
-def _collect_stage_units(gen, train_tables, structure):
+def _collect_stage_units(gen, train_tables, structure, stages=STAGES_MIN):
     traj = train_tables.trajectories
-    frames = select_eval_frames(traj, stages=STAGES_MIN)
+    frames = select_eval_frames(traj, stages=stages)
     nonnegative = traj.loc[traj["t_min"] >= 0.0]
     t0_cells = set()
     for embryo, group in nonnegative.groupby("embryo", sort=True):
@@ -176,7 +183,7 @@ def _collect_stage_units(gen, train_tables, structure):
     selected = traj.merge(frames[["embryo", "frame", "stage_min"]], on=["embryo", "frame"], how="inner")
     selected = selected.sort_values(["embryo", "stage_min", "cell"])
     groups = {key: group for key, group in selected.groupby(["embryo", "stage_min"], sort=False)}
-    result = {stage: [] for stage in STAGES_MIN}
+    result = {stage: [] for stage in stages}
     fallback_count = gen.n_unseen_fallbacks
     for embryo, stage, time in frames[["embryo", "stage_min", "t_min"]].itertuples(index=False, name=None):
         references, directions, chols, residuals = [], [], [], []
@@ -284,10 +291,10 @@ def _fit_stage(units, empirical_scale, structure, lengths, force_zero):
     return fitted
 
 
-def estimate_corr_params(gen, train_tables, structure):
+def estimate_corr_params(gen, train_tables, structure, stages=STAGES_MIN):
     """Estimate shares (and the kernel length) using only the supplied training split."""
     lengths = LENGTH_GRID if structure == "kernel" else (None,)
-    stage_units = _collect_stage_units(gen, train_tables, structure)
+    stage_units = _collect_stage_units(gen, train_tables, structure, stages=stages)
     stages_by_length = {ell: {} for ell in lengths}
     loss_by_length = dict.fromkeys(lengths, 0.0)
     reasons, pairs, counts = {}, {}, {}
@@ -312,7 +319,7 @@ def estimate_corr_params(gen, train_tables, structure):
 
     ell = min(lengths, key=loss_by_length.__getitem__)
     selected = stages_by_length[ell]
-    share = {s: selected.get(s, (0.0, None))[0] for s in STAGES_MIN}
+    share = {s: selected.get(s, (0.0, None))[0] for s in stages}
     diagnostics = {
         "share_by_stage": share,
         "zero_reason_by_stage": reasons,
@@ -320,7 +327,7 @@ def estimate_corr_params(gen, train_tables, structure):
         "n_units_by_stage": counts,
         "share_at_bound": [s for s, value in share.items() if value in (0.0, 0.9)],
         "ell_at_bound": ell in (LENGTH_GRID[0], LENGTH_GRID[-1]),
-        "near_fit_by_stage": {s: selected.get(s, (0.0, None))[1] for s in STAGES_MIN},
+        "near_fit_by_stage": {s: selected.get(s, (0.0, None))[1] for s in stages},
     }
     if structure == "kernel":
         diagnostics["loss_by_ell"] = loss_by_length
