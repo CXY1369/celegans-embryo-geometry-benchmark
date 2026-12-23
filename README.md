@@ -57,7 +57,7 @@ python -m pytest
 
 ## Code version of each comparison
 
-The project was developed in another repository. For each comparison, the code as it was then is stored here under a tag, for example `git checkout comparison-04`. "Original version" is the identifier written in the lock files and run records.
+The project was developed in another repository, which is not public. For each comparison, the code as it was then is stored here under a tag, for example `git checkout comparison-04`. "Original version" is the commit identifier in that repository, as written in the lock files and run records; it cannot be looked up on GitHub.
 
 | Comparison | Tag | Original version | Runner |
 |---|---|---|---|
