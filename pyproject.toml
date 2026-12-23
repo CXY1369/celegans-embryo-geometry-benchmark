@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "embryo4d"
 version = "0.1.0"
-description = "M0 data pipeline, registration, lineage events, and QC for Generative Digital 4D Spatiotemporal Embryo of C. elegans"
+description = "Lookup baselines and locked tests for models of early C. elegans embryo geometry"
 requires-python = ">=3.11"
 dependencies = [
     "numpy",

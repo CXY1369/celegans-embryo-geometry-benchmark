@@ -1,0 +1,462 @@
+{
+ "config": {
+  "derived_dir": "<project>/data/derived",
+  "runs_dir": "<project>/runs",
+  "sha256": "847b59f03691033d4165d462da84fe575f95cac0ea989515e637d3ae1da54a96"
+ },
+ "constants": {
+  "ARMS": [
+   "N",
+   "S",
+   "P"
+  ],
+  "CAP_FRAC": 0.5,
+  "CUT": 1.6,
+  "DT_MIN": 1.39,
+  "K_MAX": 1.4388489208633095,
+  "MASTER_SEED": 20261214,
+  "M_TRAJ": 32,
+  "N_SUB": 8,
+  "SHELL_MAX": 5.0,
+  "THRESHOLD": 0.5,
+  "n_edges": 3939,
+  "n_folds": 17,
+  "n_keys": 34
+ },
+ "created_utc": "2026-12-15T05:41:48.821859+00:00",
+ "embryo_json": {
+  "Sample04": {
+   "t0_envelope": "ff7dafa5095e0a9632f9dbe7416df07da1181fd60e0cc4416a9fbaba8a78e655",
+   "transform": "4b78a3109ec927696114f0ab74c5ec09b73cb8110796d257e41cd6bf27252555"
+  },
+  "Sample05": {
+   "t0_envelope": "5bdb425ac3c57fa5e62690894e93a76d704a5bfcd5c235e4752818a30f2c99bf",
+   "transform": "7ed869a2f475ee8405e9adafa97a00482e5d7817ea536bbc3d611049b3814702"
+  },
+  "Sample06": {
+   "t0_envelope": "19ba5fd331a9712a1115cf3387071f0ff67e7d14202a89b609aa3fb23f0122f4",
+   "transform": "d17f8f736ef587d26d15f64c77834b85301739c43693a34ce58a1c5b0e3edeca"
+  },
+  "Sample07": {
+   "t0_envelope": "64e1881cd7af2604dec5f685a61a69b764f617f7b98330fde0f5d3d681ac4e99",
+   "transform": "64753434bcb27616b740aeeaabc4681d153ee0db8f7d959acfdd015d7117fc93"
+  },
+  "Sample08": {
+   "t0_envelope": "afbb68f1062bec54e5fa3ea56a295040322f19e6cbd75c25b5cb1dbcbd0ca4c9",
+   "transform": "b5a364d13ecbed55a92e94e9d63bb13c90f46da23fcd32e6889b4904fdf59e27"
+  },
+  "Sample09": {
+   "t0_envelope": "7aa934ab3f713076e94c3cf19896ff5d56878cbb30939f520a99a74a4005813b",
+   "transform": "060159785c0e5d1671a2d123ea5ca63bbb5fb2d9d00c58d679632d6cc886d24d"
+  },
+  "Sample10": {
+   "t0_envelope": "5a7857a4b9394791eab38102caa49bb7130816c5f940494462da4164416adc48",
+   "transform": "fd1736e6c414145c9d8df6223c5cc5380003b77889f6d791bd3f4cf5b8565d60"
+  },
+  "Sample11": {
+   "t0_envelope": "c5de5428cbb66e6f68c9ed25b608787f1428c55f8c4ba13324d2261459243638",
+   "transform": "1acdaa10d518c6c44d5b1d1d8e99865ee813b6da2c9cec4ff9ab403d2479ac3c"
+  },
+  "Sample12": {
+   "t0_envelope": "2afa30f840268d540438104f4a92867d0244138900685dbe2528916b5c4d7f35",
+   "transform": "d348b59683b7300de29764a438804a77e45f3473f80063fcade1772cc0789632"
+  },
+  "Sample13": {
+   "t0_envelope": "32de35de72afc799c4a33fb24838f9e03677177fe1791e8405ca71406ddaf6a7",
+   "transform": "d23dccc0bb8c326134f96d38422e3c38a2e6f7494efc21364f9332c8e495c293"
+  },
+  "Sample14": {
+   "t0_envelope": "e1040fdb10c9a10a297be325892c33b63ded51ac42eaafd444a6f63527c9db43",
+   "transform": "f79ff5d2047ba483d76fd6fe7fd87de3061ecf6fd1be2190444df5f64441a7e5"
+  },
+  "Sample15": {
+   "t0_envelope": "04a8038f755c66e88bed60460e0bc8f51375b387ec4e92d83a90407dccab3f68",
+   "transform": "f67548e2bcbd7e60d8f4df2caafa20704db1125def18b2c77398479680e357d4"
+  },
+  "Sample16": {
+   "t0_envelope": "003308b0d87ce8e6978d4fd93692cc1f9a330337a1b13e8a43d0a8393a726f4e",
+   "transform": "853d5e6f7bbf00f6d16044634e6cc5277bed42a332d03b3e014496eec4aca812"
+  },
+  "Sample17": {
+   "t0_envelope": "c3146cfa94aae52894aebece8c96c340fd5fe082cbafd9959fa3c1671cdaa118",
+   "transform": "08c99a7c5777622e11d7f71aa51766e7503cae737622e69707e9ccc8c266f0cc"
+  },
+  "Sample18": {
+   "t0_envelope": "1b92209c9f98b373616771952c18918885c8c6ade6adbd7e3b77409aa647583d",
+   "transform": "661a3afe728461a75634077442ce13182a2990ceeb8e023f388027e1a9327d6a"
+  },
+  "Sample19": {
+   "t0_envelope": "fb2b4e90815ed05a0739af45ddaac26772c0761f34222140c10975ef22f1bb66",
+   "transform": "380d387c55eaf8beb93f40bbe437426ade84a2e795530a66a6627c7a4307dcd1"
+  },
+  "Sample20": {
+   "t0_envelope": "5e1d5b4a713403857576c1f05591fd7bf7e9acc12c2f7f9fd56feb53b79bc174",
+   "transform": "7330e31aa717452f242f9fed4443d14d85fe32150cc6c5d722f7bff1c35a2d4b"
+  }
+ },
+ "embryos": [
+  "Sample04",
+  "Sample05",
+  "Sample06",
+  "Sample07",
+  "Sample08",
+  "Sample09",
+  "Sample10",
+  "Sample11",
+  "Sample12",
+  "Sample13",
+  "Sample14",
+  "Sample15",
+  "Sample16",
+  "Sample17",
+  "Sample18",
+  "Sample19",
+  "Sample20"
+ ],
+ "execution_files": {
+  "scripts/run_three_arm_eval.py": "e972a1a570493b7521e74af58b891aa96e4d2678471d4d86af514c71389b0c42",
+  "src/embryo4d/eval/three_arm_driver.py": "be06b19a14052161b2210c9b959435df6045be3536383e157cd9d08b51391dce",
+  "src/embryo4d/eval/three_arm_score.py": "b667428c74605471497bc87da26703893f1d8bf8f508e56ac0616a3c7256cf20",
+  "src/embryo4d/models/three_arm.py": "545ec2fef23eb37f058e3fd20fd0bcac5956fec093496e5c5d88915d20ba6220",
+  "tests/test_three_arm_driver.py": "f217278490e98ccbd40b825abec0247a0139e2b47d9d7b567ed420f327fb1042",
+  "tests/test_three_arm_model.py": "fe8f62142801b58be6c8755b44bd7d067d3f5b7bef62a97d58158cb5624a006f",
+  "tests/test_three_arm_score.py": "68ee67df52f0983315fcadd620f14930f30742114b016ce62d0c879c86d077e5"
+ },
+ "frozen_baseline_commit": "3fb56cd3f608bfd74592320305ec8c7c56ab32e5",
+ "frozen_inputs": {
+  "amendment": "ec51f4e277682847687bcd7ebf215e993119ef610ee8a0bec7e9782296cdb15a",
+  "cells": "70435d87b0cf9e72a5bad71c504c4aae5ac322f1a9708d01f5205b0b6f88af71",
+  "design": "aafab913c827833b702d78be2858a5fa47590fb8cfd4f1def21991d0a055e957",
+  "edges": "06c9efa488533dc11c3431701fc6523bb409cbca0ec56c5ea26ee8895bbfc3fd",
+  "events": "18ca336fd3978445caf5c2b6f236d6ce37ef51c872fa24edf9421aa4cc688828",
+  "frames": "eac37b0da9c8cc868176c425dcec4c5c7b78f26953ecf7cd8390d2a6e8fe501b",
+  "registration": "875992216f08b17d7d21688ecd73c48a579cb21216ec44fcd2593f26946ed1ce",
+  "scales": "993590cc6aadc8273c0c6dfa2b1c59e19c80b9f1d4c1496ef0cec910b0f2c221",
+  "traj": "dd42390f65351bc6bba96742281c34bc778c5d79a946f6307c0255d249a4d853"
+ },
+ "implementation_git": {
+  "branch": "m2-level1",
+  "commit": "65bea1ecafe9eba95d636d0582e4c8bcfb059d92",
+  "dirty": false
+ },
+ "seed_rules": {
+  "H": "int.from_bytes(hashlib.sha256(s.encode(\"utf-8\")).digest()[:8], \"big\")",
+  "L0_causal": "SeedSequence([20261214, H(\"L0_causal\"), H(embryo)]).generate_state(32, dtype=np.uint32)",
+  "bootstrap": "Generator(PCG64(20261214)).integers(0, 17, size=(10000, 17))",
+  "event": "Generator(PCG64(SeedSequence([20261214, traj_id, H(embryo), int(mother_end_frame), H(mother), H(purpose)]))) with purpose in {\"axis\", \"dist\"}, traj_id in 0..31"
+ },
+ "train_by_fold": {
+  "Sample04": [
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample05": [
+   "Sample04",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample06": [
+   "Sample04",
+   "Sample05",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample07": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample08": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample09": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample10": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample11": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample12": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample13": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample14": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample15": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample16": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample17",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample17": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample18",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample18": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample19",
+   "Sample20"
+  ],
+  "Sample19": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample20"
+  ],
+  "Sample20": [
+   "Sample04",
+   "Sample05",
+   "Sample06",
+   "Sample07",
+   "Sample08",
+   "Sample09",
+   "Sample10",
+   "Sample11",
+   "Sample12",
+   "Sample13",
+   "Sample14",
+   "Sample15",
+   "Sample16",
+   "Sample17",
+   "Sample18",
+   "Sample19"
+  ]
+ },
+ "versions": {
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "python": "3.11.15",
+  "scipy": "1.17.1"
+ }
+}

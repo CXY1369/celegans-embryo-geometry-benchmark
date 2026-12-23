@@ -1,0 +1,6 @@
+comparison,file,sha256_of_original,changes
+4,comparison_04_lock.json,d0fbe971f21826bc63570bbaeccd967b40a98baf1f4ea42f3c154ce574e9b5a8,Chinese labels translated
+5,comparison_05_lock.json,a53512ff6f3e413a573fe2e14b9eb28f35a7778c080729ad811ddcd5b21307e2,Chinese labels translated; local folder replaced by <project>
+6,comparison_06_lock.json,cd0dfe33f486a5955ac8ca6ea5762f3c8b9e8325165edbb3a87907047b719732,Chinese labels translated; per-embryo frame and nucleus counts of CMap (name_frames) removed; local folder replaced by <project>
+8,comparison_08_lock.json,7290d3d047b16c6ebb64e3a5e144d4a77074c87a13010fd40b4b66bee2348e69,local folder replaced by <project>
+11,comparison_11_lock.json,afade877efc34d6b3d9b3626d9a698ef5cfb1dc9ed1186d3641dc049ab91d96f,layout only

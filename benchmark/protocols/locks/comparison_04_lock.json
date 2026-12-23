@@ -1,0 +1,421 @@
+{
+ "allowed_fields": [
+  "time",
+  "cell_name",
+  "X",
+  "Y",
+  "Z"
+ ],
+ "arms": [
+  "L0_causal",
+  "L0_corr"
+ ],
+ "blocks": [
+  10,
+  11,
+  12,
+  13
+ ],
+ "commit": "e0af0b5082139e5638f7aecd0a263dcecfa48082",
+ "embryos": {
+  "eval": [
+   "EMB07",
+   "EMB08",
+   "EMB09",
+   "EMB10",
+   "EMB11",
+   "EMB12",
+   "EMB13",
+   "EMB14",
+   "EMB15",
+   "EMB16",
+   "EMB17",
+   "EMB18",
+   "EMB19",
+   "EMB20",
+   "EMB21",
+   "EMB22",
+   "EMB23",
+   "EMB24",
+   "EMB26",
+   "EMB27",
+   "EMB28"
+  ],
+  "extra": [
+   "EMB25"
+  ],
+  "folds": {
+   "A": [
+    "EMB07",
+    "EMB10",
+    "EMB13",
+    "EMB16",
+    "EMB19",
+    "EMB22",
+    "EMB26"
+   ],
+   "B": [
+    "EMB08",
+    "EMB11",
+    "EMB14",
+    "EMB17",
+    "EMB20",
+    "EMB23",
+    "EMB27"
+   ],
+   "C": [
+    "EMB09",
+    "EMB12",
+    "EMB15",
+    "EMB18",
+    "EMB21",
+    "EMB24",
+    "EMB28"
+   ]
+  },
+  "open": [
+   "EMB01",
+   "EMB02",
+   "EMB03",
+   "EMB04",
+   "EMB05",
+   "EMB06"
+  ]
+ },
+ "enable_secondary": false,
+ "frozen": {
+  "bundle_sha256": "f74801300037a5510215c87d45b41406d8a9014ade9a43193f7ac11b115c293a",
+  "summary": {
+   "bundle_sha256": "f74801300037a5510215c87d45b41406d8a9014ade9a43193f7ac11b115c293a",
+   "commit": "e0af0b5082139e5638f7aecd0a263dcecfa48082",
+   "content_sha256": {
+    "cell_mu_mid": "9c0b89c7ff1ecb9d23a865a0cc1c3b8941a5003d8145cb022f284ac6db171374",
+    "graph_means": "8e16a51c55b255938ad32f9e26bc65b859d6cff79b859f93a8e4a231e2ce7e79",
+    "t0_birth": "d8cc7e6a6a2e7aea8cb9078a623ebcd749c1292a6fbc348f23c0156fb3f5e7c8"
+   },
+   "ell": 12.0,
+   "embryos": [
+    "Sample05",
+    "Sample06",
+    "Sample07",
+    "Sample09",
+    "Sample10",
+    "Sample11",
+    "Sample12",
+    "Sample13",
+    "Sample14",
+    "Sample15",
+    "Sample16",
+    "Sample17",
+    "Sample19"
+   ],
+   "input_sha256": {
+    "configs/registration/m1_registration.yaml": "3973e89dab388f06b7786f3d6c1cf8f3634a79046853d4140b40f14165ae65e0",
+    "data/derived/cells.csv": "70435d87b0cf9e72a5bad71c504c4aae5ac322f1a9708d01f5205b0b6f88af71",
+    "data/derived/events.csv": "18ca336fd3978445caf5c2b6f236d6ce37ef51c872fa24edf9421aa4cc688828",
+    "data/derived/trajectories.csv": "dd42390f65351bc6bba96742281c34bc778c5d79a946f6307c0255d249a4d853"
+   },
+   "loss_by_ell": {
+    "12": 7.628138324859031,
+    "16": 7.654354631814252,
+    "24": 7.727508596883592,
+    "32": 7.794748956994645,
+    "48": 7.890166774393703,
+    "64": 7.945982383795858,
+    "8": 7.649687182889116,
+    "96": 7.999901815233397
+   },
+   "real_nn_p01": {
+    "10": 5.033090092108961,
+    "100": 3.6177063337781754,
+    "110": 3.2300225542631975,
+    "120": 2.4864622098650493,
+    "130": 2.6919064824908214,
+    "140": 2.704795292732882,
+    "150": 2.4847176637466917,
+    "160": 2.2543306819526814,
+    "170": 1.9887841423276758,
+    "180": 1.8938105068418993,
+    "190": 1.7879448339791413,
+    "20": 6.262041272934077,
+    "200": 1.802215176841003,
+    "30": 3.9467347125042997,
+    "40": 6.24754937005485,
+    "50": 5.416884252415004,
+    "60": 3.7525066062045846,
+    "70": 4.293162584009637,
+    "80": 3.2165688022276413,
+    "90": 3.7123875733402216
+   },
+   "rs_map": {
+    "10": 2.879882226627081,
+    "100": 3.9704959070206756,
+    "110": 3.785909170631939,
+    "120": 3.920333392647642,
+    "130": 3.950979424841504,
+    "140": 3.6404130361768834,
+    "150": 3.3858828442570363,
+    "160": 3.326950193900697,
+    "170": 3.1558559221912983,
+    "180": 3.1356070959233975,
+    "190": 3.04906653130553,
+    "20": 2.9498321071246325,
+    "200": 3.0074862871139088,
+    "30": 3.0151254519306105,
+    "40": 2.834965133715801,
+    "50": 3.015236909868354,
+    "60": 3.3143482907901776,
+    "70": 3.498734120220412,
+    "80": 3.502976956024812,
+    "90": 3.8892127224644772
+   },
+   "selfcheck": {
+    "embryo": "SELFCHECK",
+    "samples": {
+     "L0_causal": 4,
+     "L0_corr": 4,
+     "R_src": 13
+    },
+    "status": "passed"
+   },
+   "share": {
+    "10": 0.9,
+    "100": 0.87,
+    "110": 0.76,
+    "120": 0.71,
+    "130": 0.73,
+    "140": 0.77,
+    "150": 0.85,
+    "160": 0.84,
+    "170": 0.78,
+    "180": 0.86,
+    "190": 0.9,
+    "20": 0.9,
+    "200": 0.9,
+    "30": 0.9,
+    "40": 0.9,
+    "50": 0.87,
+    "60": 0.9,
+    "70": 0.78,
+    "80": 0.82,
+    "90": 0.85
+   },
+   "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "python": "3.11.15",
+    "scipy": "1.17.1"
+   }
+  },
+  "summary_sha256": "9b214229b5751113adb50e4ee7a9c119d99129148bffba18664facbc45b35db7"
+ },
+ "full_p3_guard": 0.005,
+ "input_sha256": {
+  "configs/registration/m1_registration.yaml": "3973e89dab388f06b7786f3d6c1cf8f3634a79046853d4140b40f14165ae65e0",
+  "data/derived/cells.csv": "70435d87b0cf9e72a5bad71c504c4aae5ac322f1a9708d01f5205b0b6f88af71",
+  "data/derived/events.csv": "18ca336fd3978445caf5c2b6f236d6ce37ef51c872fa24edf9421aa4cc688828",
+  "data/derived/trajectories.csv": "dd42390f65351bc6bba96742281c34bc778c5d79a946f6307c0255d249a4d853",
+  "data/raw_archive/du2019_S-BIAD169/WT-compressed.7z": "b01fefc56a26b981499cec75f2e03af832725b5a5c7367a2f373910800ccc55e",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB01.txt": "836e77ce6461587fbdd77a7f53aac84f37df9b0f4c574ba63b068b25b40b7b13",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB02.txt": "53932a876cf64de14c19270289a8b3a439aa305deeaf8188c9ff52c9e0cb1080",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB03.txt": "7d8f6c7cfa98e9b32a5cc3aeb9664bd87e0b11c73b7286b892eff978a50c15a1",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB04.txt": "5b6e9fb0812f53be4f344f69445ea1b0874985d3ba45237fcfc843380333754a",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB05.txt": "bfc847bf460f2bb55941dc9d8498bace2a1d70cadd28ad780c13da00af70ecd6",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB06.txt": "f810292d13860692ddc037179b5e895158b146378126737e84bc99f154cc9c81",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB07.txt": "4823fea5241216f02a6287b8e14bcd52acae92a8d33d7c70a87bd597160a2c56",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB08.txt": "4beb6945b3e221d90b73ff14456d08a3a71584de1b446715923f11c6a4de844c",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB09.txt": "6ff50f18de4d59b52db608dc439334abc076541cdd8b3e150ab1b69d5805b8d0",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB10.txt": "6a42cfd5edb6715a3b8eff7bd745a992299ca96e5b3bc0fdea00ff8a9c4d114a",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB11.txt": "0a4ae93d393013d03ed2e14ea262ed28c97d063f8a3fd7afe13edc22b4393bc6",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB12.txt": "90833e9930a17ab609090d670b4531ade52c87888625873b6cdb2d0b3a5eb94e",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB13.txt": "1301f0d2b1ef99fe8a8c911101f1c43209fe5306b63b84df37510b20ab7401d5",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB14.txt": "cabf02051ae4f85dc88e9545360ba7f6e25158895ec7c0fabdb02182b4473f4f",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB15.txt": "68ab3bac5cdc5e274c5b1d6ff031a329c1c90436046385b4b6e80fd9baafeeba",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB16.txt": "b1b51b5c8f8c99e4d16be71c1d9cb538d5a27f24b851d5dd8322cdc85e824043",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB17.txt": "4f74032337a31f3611e2d77a287bbbecee5de9c3eff7df7128eb179f5c9c181a",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB18.txt": "7f1c2d9c2730c3a21f8ddfc786c04bc619885ea858cd5b6c3c265b5db5a86a25",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB19.txt": "3ca366222a8ff57c19093dd1825733c1e3f5047e3648ed68daf6c82e9e318c55",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB20.txt": "eb0f6e797f8a27faeeb7f9ef98298a420c0ede0b13a8d6827eb124548901e6b9",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB21.txt": "1ac3b0747a382536016d10b67baec5540137a0e56201145dcc1d96c436b5d633",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB22.txt": "795aaa927bc4b30d37135afddcd7403e27f2d85032cd0353424c18a7ea583c88",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB23.txt": "fdc7cdf810cbab6df53e6107571e4f5c6f58cc8adf176b0ea44c13ce57bf63a0",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB24.txt": "7c4f6f4193dae49bfeda3b2985b7a18c98104b903dc1021f99163a9b748a0db5",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB25.txt": "071c0fe65e7b4a8dc18277666cf6600593a3d63f573c97b14cab57ff5a460f23",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB26.txt": "82209094ab2317194a399927c3de5054bcd44cbd6566c430610b60e104dff08e",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB27.txt": "35fee633754008c4ed15713a599550862f6993ce2c2e02d9bb2a6bc6afeb401c",
+  "data/raw_archive/du2019_S-BIAD169/extracted/WT-EMB28.txt": "1975ae08700882ecca8a6ec0aa3dd8615633cafa6747c22a10a06f1746f4c2ab"
+ },
+ "lr_coefficient": "0.7879761130026187",
+ "m": 16,
+ "marker_path": "runs/du_confirmation/UNSEALED.json",
+ "open_validation": {
+  "path": "runs/du_adapter_check/20261209T020346Z/validation_2.json",
+  "sha256": "5d727840e672488cadf698c6bf8738babeddc1c372447d65f5a43bb255c7953c"
+ },
+ "output_requirements": {
+  "failure_before_read": {
+   "required": [
+    "error.json",
+    "report.md",
+    "end.json"
+   ]
+  },
+  "not computable": {
+   "required": [
+    "start.json",
+    "eligibility.csv",
+    "eligibility.json",
+    "report.md",
+    "end.json",
+    "error.json"
+   ],
+   "summary_verdict": false
+  },
+  "incomplete (n < 18)": {
+   "n_positive_requires": [
+    "main_block_*.json",
+    "summary.json",
+    "report_only/"
+   ],
+   "n_zero_forbids": [
+    "main_block_*.json",
+    "summary.json",
+    "report_only/"
+   ],
+   "required": [
+    "start.json",
+    "eligibility.csv",
+    "eligibility.json",
+    "report.md",
+    "end.json"
+   ],
+   "summary_verdict": false
+  },
+  "not met": {
+   "required": [
+    "start.json",
+    "eligibility.csv",
+    "eligibility.json",
+    "report.md",
+    "end.json",
+    "main_block_*.json",
+    "summary.json",
+    "report_only/"
+   ],
+   "summary_verdict": true
+  },
+  "intermediate": {
+   "required": [
+    "start.json",
+    "eligibility.csv",
+    "eligibility.json",
+    "report.md",
+    "end.json",
+    "main_block_*.json",
+    "summary.json",
+    "report_only/"
+   ],
+   "summary_verdict": true
+  },
+  "invalid (handedness)": {
+   "forbidden": [
+    "main_block_*.json",
+    "summary.json",
+    "report_only/"
+   ],
+   "required": [
+    "start.json",
+    "eligibility.csv",
+    "eligibility.json",
+    "report.md",
+    "end.json"
+   ]
+  },
+  "met": {
+   "required": [
+    "start.json",
+    "eligibility.csv",
+    "eligibility.json",
+    "report.md",
+    "end.json",
+    "main_block_*.json",
+    "summary.json",
+    "report_only/"
+   ],
+   "summary_verdict": true
+  }
+ },
+ "overlap_um": 2.0,
+ "pass_delta": -0.005,
+ "protocol": {
+  "path": "docs/plans/2026-12-08-external-confirmation-protocol-claude.md",
+  "sha256": "3021f3469e790f95230ab29cde4bb40d6f122a76e31e9a1e6084a2f082b4ca21"
+ },
+ "real_nn_p01": {
+  "10": 5.033090092108961,
+  "100": 3.6177063337781754,
+  "110": 3.2300225542631975,
+  "120": 2.4864622098650493,
+  "130": 2.6919064824908214,
+  "140": 2.704795292732882,
+  "150": 2.4847176637466917,
+  "160": 2.2543306819526814,
+  "170": 1.9887841423276758,
+  "180": 1.8938105068418993,
+  "190": 1.7879448339791413,
+  "20": 6.262041272934077,
+  "200": 1.802215176841003,
+  "30": 3.9467347125042997,
+  "40": 6.24754937005485,
+  "50": 5.416884252415004,
+  "60": 3.7525066062045846,
+  "70": 4.293162584009637,
+  "80": 3.2165688022276413,
+  "90": 3.7123875733402216
+ },
+ "real_nn_p01_source": "CV_I0 (13 embryos), _compute_real_stage_nn_p01",
+ "requires_unseal_for": [
+  "X",
+  "Y",
+  "Z"
+ ],
+ "run_command": [
+  ".venv/bin/python",
+  "scripts/run_du_confirmation.py",
+  "run",
+  "--lock",
+  "<lock>",
+  "--lock-sha256",
+  "<sha256>",
+  "--output-dir",
+  "runs/du_confirmation/run/<UTC>"
+ ],
+ "seed_base": 20261209,
+ "seed_sha256": "035f7a6cdf9eaa0c3d3ddf1c9d05c2eb37a6a06274bb59660d3f6d7e2b41eb3c",
+ "threshold_by_n": {
+  "18": 13,
+  "19": 14,
+  "20": 15,
+  "21": 15
+ },
+ "versions": {
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "python": "3.11.15",
+  "scipy": "1.17.1"
+ },
+ "windows": [
+  [
+   10,
+   40
+  ],
+  [
+   50,
+   90
+  ],
+  [
+   100,
+   200
+  ]
+ ]
+}

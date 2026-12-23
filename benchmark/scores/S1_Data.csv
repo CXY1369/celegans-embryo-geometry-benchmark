@@ -1,0 +1,688 @@
+figure,panel,item,record,value,unit
+Fig 1,B,"CShaper, 24 nuclei",Sample04,31.97,min
+Fig 1,B,"CShaper, 24 nuclei",Sample05,31.97,min
+Fig 1,B,"CShaper, 24 nuclei",Sample06,33.36,min
+Fig 1,B,"CShaper, 24 nuclei",Sample07,33.36,min
+Fig 1,B,"CShaper, 24 nuclei",Sample08,34.75,min
+Fig 1,B,"CShaper, 24 nuclei",Sample09,33.36,min
+Fig 1,B,"CShaper, 24 nuclei",Sample10,33.36,min
+Fig 1,B,"CShaper, 24 nuclei",Sample11,33.36,min
+Fig 1,B,"CShaper, 24 nuclei",Sample12,33.36,min
+Fig 1,B,"CShaper, 24 nuclei",Sample13,33.36,min
+Fig 1,B,"CShaper, 24 nuclei",Sample14,36.14,min
+Fig 1,B,"CShaper, 24 nuclei",Sample15,36.14,min
+Fig 1,B,"CShaper, 24 nuclei",Sample16,33.36,min
+Fig 1,B,"CShaper, 24 nuclei",Sample17,36.14,min
+Fig 1,B,"CShaper, 24 nuclei",Sample18,33.36,min
+Fig 1,B,"CShaper, 24 nuclei",Sample19,33.36,min
+Fig 1,B,"CShaper, 24 nuclei",Sample20,33.36,min
+Fig 1,B,"Li 2019 compressed, 24 nuclei",EMB01,37.5,min
+Fig 1,B,"Li 2019 compressed, 24 nuclei",EMB02,37.5,min
+Fig 1,B,"Li 2019 compressed, 24 nuclei",EMB03,37.5,min
+Fig 1,B,"Li 2019 compressed, 24 nuclei",EMB04,36.25,min
+Fig 1,B,"Li 2019 compressed, 24 nuclei",EMB05,35.0,min
+Fig 1,B,"Li 2019 compressed, 24 nuclei",EMB06,35.0,min
+Fig 1,B,"Zenodo, 24 nuclei",ZD_BV82_WT_20110419_3_s1_emb1,33.75,min
+Fig 1,B,"Zenodo, 24 nuclei",ZD_RW10348_WT_20110126_2_s1_emb2,38.75,min
+Fig 1,B,"Zenodo, 24 nuclei",ZD_RW10425_WT_20100412_2_s1_emb1,32.5,min
+Fig 1,B,"Zenodo, 24 nuclei",ZD_RW10434_20110126_2_s3_emb1,32.5,min
+Fig 1,B,"Zenodo, 24 nuclei",ZD_RW10714_WT_20110724_1_s1_emb1,33.75,min
+Fig 1,B,"Li 2019 uncompressed, 24 nuclei",uncompressed-EMB01,36.25,min
+Fig 1,B,"Li 2019 uncompressed, 24 nuclei",uncompressed-EMB02,41.25,min
+Fig 1,B,"CShaper, 50 nuclei",Sample04,66.72,min
+Fig 1,B,"CShaper, 50 nuclei",Sample05,65.33,min
+Fig 1,B,"CShaper, 50 nuclei",Sample06,69.5,min
+Fig 1,B,"CShaper, 50 nuclei",Sample07,72.28,min
+Fig 1,B,"CShaper, 50 nuclei",Sample08,70.89,min
+Fig 1,B,"CShaper, 50 nuclei",Sample09,70.89,min
+Fig 1,B,"CShaper, 50 nuclei",Sample10,68.11,min
+Fig 1,B,"CShaper, 50 nuclei",Sample11,70.89,min
+Fig 1,B,"CShaper, 50 nuclei",Sample12,69.5,min
+Fig 1,B,"CShaper, 50 nuclei",Sample13,68.11,min
+Fig 1,B,"CShaper, 50 nuclei",Sample14,72.28,min
+Fig 1,B,"CShaper, 50 nuclei",Sample15,73.67,min
+Fig 1,B,"CShaper, 50 nuclei",Sample16,73.67,min
+Fig 1,B,"CShaper, 50 nuclei",Sample17,76.44999999999999,min
+Fig 1,B,"CShaper, 50 nuclei",Sample18,69.5,min
+Fig 1,B,"CShaper, 50 nuclei",Sample19,70.89,min
+Fig 1,B,"CShaper, 50 nuclei",Sample20,72.28,min
+Fig 1,B,"Li 2019 compressed, 50 nuclei",EMB01,75.0,min
+Fig 1,B,"Li 2019 compressed, 50 nuclei",EMB02,76.25,min
+Fig 1,B,"Li 2019 compressed, 50 nuclei",EMB03,75.0,min
+Fig 1,B,"Li 2019 compressed, 50 nuclei",EMB04,72.5,min
+Fig 1,B,"Li 2019 compressed, 50 nuclei",EMB05,72.5,min
+Fig 1,B,"Li 2019 compressed, 50 nuclei",EMB06,72.5,min
+Fig 1,B,"Zenodo, 50 nuclei",ZD_BV82_WT_20110419_3_s1_emb1,70.0,min
+Fig 1,B,"Zenodo, 50 nuclei",ZD_RW10348_WT_20110126_2_s1_emb2,76.25,min
+Fig 1,B,"Zenodo, 50 nuclei",ZD_RW10425_WT_20100412_2_s1_emb1,67.5,min
+Fig 1,B,"Zenodo, 50 nuclei",ZD_RW10434_20110126_2_s3_emb1,70.0,min
+Fig 1,B,"Zenodo, 50 nuclei",ZD_RW10714_WT_20110724_1_s1_emb1,70.0,min
+Fig 1,B,"Li 2019 uncompressed, 50 nuclei",uncompressed-EMB01,76.25,min
+Fig 1,B,"Li 2019 uncompressed, 50 nuclei",uncompressed-EMB02,85.0,min
+Fig 1,B,"CShaper, 100 nuclei",Sample04,101.47,min
+Fig 1,B,"CShaper, 100 nuclei",Sample05,104.24999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample06,105.63999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample07,108.41999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample08,107.02999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample09,109.80999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample10,107.02999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample11,107.02999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample12,107.02999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample13,104.24999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample14,107.02999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample15,108.41999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample16,108.41999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample17,112.58999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample18,109.80999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample19,108.41999999999999,min
+Fig 1,B,"CShaper, 100 nuclei",Sample20,107.02999999999999,min
+Fig 1,B,"Li 2019 compressed, 100 nuclei",EMB01,115.0,min
+Fig 1,B,"Li 2019 compressed, 100 nuclei",EMB02,118.75,min
+Fig 1,B,"Li 2019 compressed, 100 nuclei",EMB03,118.75,min
+Fig 1,B,"Li 2019 compressed, 100 nuclei",EMB04,115.0,min
+Fig 1,B,"Li 2019 compressed, 100 nuclei",EMB05,115.0,min
+Fig 1,B,"Li 2019 compressed, 100 nuclei",EMB06,112.5,min
+Fig 1,B,"Zenodo, 100 nuclei",ZD_BV82_WT_20110419_3_s1_emb1,112.5,min
+Fig 1,B,"Zenodo, 100 nuclei",ZD_RW10348_WT_20110126_2_s1_emb2,120.0,min
+Fig 1,B,"Zenodo, 100 nuclei",ZD_RW10425_WT_20100412_2_s1_emb1,111.25,min
+Fig 1,B,"Zenodo, 100 nuclei",ZD_RW10434_20110126_2_s3_emb1,107.5,min
+Fig 1,B,"Zenodo, 100 nuclei",ZD_RW10714_WT_20110724_1_s1_emb1,110.0,min
+Fig 1,B,"Li 2019 uncompressed, 100 nuclei",uncompressed-EMB01,117.5,min
+Fig 1,B,"Li 2019 uncompressed, 100 nuclei",uncompressed-EMB02,130.0,min
+Fig 1,C,CShaper,Sample04,13.651583876828473,um
+Fig 1,C,CShaper,Sample05,12.660572887497175,um
+Fig 1,C,CShaper,Sample06,13.170072026262782,um
+Fig 1,C,CShaper,Sample07,12.912450829534603,um
+Fig 1,C,CShaper,Sample08,13.860129964681162,um
+Fig 1,C,CShaper,Sample09,14.215080235757398,um
+Fig 1,C,CShaper,Sample10,14.012358096945212,um
+Fig 1,C,CShaper,Sample11,15.125681378951686,um
+Fig 1,C,CShaper,Sample12,13.911782323721441,um
+Fig 1,C,CShaper,Sample13,14.536329509759664,um
+Fig 1,C,CShaper,Sample14,13.71785274683544,um
+Fig 1,C,CShaper,Sample15,14.071332954672382,um
+Fig 1,C,CShaper,Sample16,14.7291075240695,um
+Fig 1,C,CShaper,Sample17,13.2411024924753,um
+Fig 1,C,CShaper,Sample18,13.264484095003088,um
+Fig 1,C,CShaper,Sample19,13.714317341201141,um
+Fig 1,C,CShaper,Sample20,14.030241372719871,um
+Fig 1,C,Li 2019 compressed,EMB01,20.385272542499763,um
+Fig 1,C,Li 2019 compressed,EMB02,19.96673311312935,um
+Fig 1,C,Li 2019 compressed,EMB03,18.04361492491708,um
+Fig 1,C,Li 2019 compressed,EMB04,17.88802982105907,um
+Fig 1,C,Li 2019 compressed,EMB05,19.587517679419673,um
+Fig 1,C,Li 2019 compressed,EMB06,18.71152874526267,um
+Fig 1,C,Zenodo,ZD_BV82_WT_20110419_3_s1_emb1,20.110057238639293,um
+Fig 1,C,Zenodo,ZD_RW10348_WT_20110126_2_s1_emb2,20.26205731254065,um
+Fig 1,C,Zenodo,ZD_RW10425_WT_20100412_2_s1_emb1,18.368316210197115,um
+Fig 1,C,Zenodo,ZD_RW10434_20110126_2_s3_emb1,19.656550119872627,um
+Fig 1,C,Zenodo,ZD_RW10714_WT_20110724_1_s1_emb1,19.756360688454887,um
+Fig 1,C,Li 2019 uncompressed,uncompressed-EMB01,24.60394385915959,um
+Fig 1,C,Li 2019 uncompressed,uncompressed-EMB02,22.91871571000943,um
+Fig 2,A,Real embryos,Sample04,0.5645888380000944,normalised score
+Fig 2,A,Real embryos,Sample05,0.6131278851284121,normalised score
+Fig 2,A,Real embryos,Sample06,0.5253073820897428,normalised score
+Fig 2,A,Real embryos,Sample07,0.40962567626348845,normalised score
+Fig 2,A,Real embryos,Sample08,0.42735675451194166,normalised score
+Fig 2,A,Real embryos,Sample09,0.8259005583480128,normalised score
+Fig 2,A,Real embryos,Sample10,0.47093693638165335,normalised score
+Fig 2,A,Real embryos,Sample11,0.40509925778735006,normalised score
+Fig 2,A,Real embryos,Sample12,0.4040026481369563,normalised score
+Fig 2,A,Real embryos,Sample13,0.5029687336900248,normalised score
+Fig 2,A,Real embryos,Sample14,0.44346068239018316,normalised score
+Fig 2,A,Real embryos,Sample15,0.5085195912674194,normalised score
+Fig 2,A,Real embryos,Sample16,0.5115935702089339,normalised score
+Fig 2,A,Real embryos,Sample17,0.6070041977393829,normalised score
+Fig 2,A,Real embryos,Sample18,0.381234436719428,normalised score
+Fig 2,A,Real embryos,Sample19,0.45145589043870066,normalised score
+Fig 2,A,Real embryos,Sample20,0.3959175055279608,normalised score
+Fig 2,A,"Lookup, known division times",Sample04,0.6019797567956626,normalised score
+Fig 2,A,"Lookup, known division times",Sample05,0.6401062235984193,normalised score
+Fig 2,A,"Lookup, known division times",Sample06,0.5683780791777557,normalised score
+Fig 2,A,"Lookup, known division times",Sample07,0.45902954916316363,normalised score
+Fig 2,A,"Lookup, known division times",Sample08,0.47921312971361263,normalised score
+Fig 2,A,"Lookup, known division times",Sample09,0.8418948786700421,normalised score
+Fig 2,A,"Lookup, known division times",Sample10,0.522352249808239,normalised score
+Fig 2,A,"Lookup, known division times",Sample11,0.4678094488006223,normalised score
+Fig 2,A,"Lookup, known division times",Sample12,0.4614518945292605,normalised score
+Fig 2,A,"Lookup, known division times",Sample13,0.5541942244713252,normalised score
+Fig 2,A,"Lookup, known division times",Sample14,0.49940496510758475,normalised score
+Fig 2,A,"Lookup, known division times",Sample15,0.5542367123365681,normalised score
+Fig 2,A,"Lookup, known division times",Sample16,0.5516041174636337,normalised score
+Fig 2,A,"Lookup, known division times",Sample17,0.6355149127973692,normalised score
+Fig 2,A,"Lookup, known division times",Sample18,0.445414990045791,normalised score
+Fig 2,A,"Lookup, known division times",Sample19,0.5133406646838852,normalised score
+Fig 2,A,"Lookup, known division times",Sample20,0.4598260119124258,normalised score
+Fig 2,A,"Lookup, causal",Sample04,0.598408633845936,normalised score
+Fig 2,A,"Lookup, causal",Sample05,0.6354873617963159,normalised score
+Fig 2,A,"Lookup, causal",Sample06,0.5636076106406116,normalised score
+Fig 2,A,"Lookup, causal",Sample07,0.461488134982963,normalised score
+Fig 2,A,"Lookup, causal",Sample08,0.47984587720735083,normalised score
+Fig 2,A,"Lookup, causal",Sample09,0.8406569425804347,normalised score
+Fig 2,A,"Lookup, causal",Sample10,0.5257227633195931,normalised score
+Fig 2,A,"Lookup, causal",Sample11,0.4652827541851544,normalised score
+Fig 2,A,"Lookup, causal",Sample12,0.4616711162592463,normalised score
+Fig 2,A,"Lookup, causal",Sample13,0.5586603048892477,normalised score
+Fig 2,A,"Lookup, causal",Sample14,0.5065687081040028,normalised score
+Fig 2,A,"Lookup, causal",Sample15,0.5576277385718186,normalised score
+Fig 2,A,"Lookup, causal",Sample16,0.5514170024577678,normalised score
+Fig 2,A,"Lookup, causal",Sample17,0.6366477600820026,normalised score
+Fig 2,A,"Lookup, causal",Sample18,0.44331421235046636,normalised score
+Fig 2,A,"Lookup, causal",Sample19,0.5140705925554574,normalised score
+Fig 2,A,"Lookup, causal",Sample20,0.45654830543748515,normalised score
+Fig 2,A,Learned model,Sample04,0.6020677486940382,normalised score
+Fig 2,A,Learned model,Sample05,0.6356257954101964,normalised score
+Fig 2,A,Learned model,Sample06,0.5648195157351992,normalised score
+Fig 2,A,Learned model,Sample07,0.4757255425517841,normalised score
+Fig 2,A,Learned model,Sample08,0.4791675674331751,normalised score
+Fig 2,A,Learned model,Sample09,0.8506857715365279,normalised score
+Fig 2,A,Learned model,Sample10,0.5367814099768581,normalised score
+Fig 2,A,Learned model,Sample11,0.46040498657542134,normalised score
+Fig 2,A,Learned model,Sample12,0.46258261097996506,normalised score
+Fig 2,A,Learned model,Sample13,0.5519313905145291,normalised score
+Fig 2,A,Learned model,Sample14,0.4987184601388103,normalised score
+Fig 2,A,Learned model,Sample15,0.5762669148078043,normalised score
+Fig 2,A,Learned model,Sample16,0.5517244137149199,normalised score
+Fig 2,A,Learned model,Sample17,0.6435741618112575,normalised score
+Fig 2,A,Learned model,Sample18,0.4490441270595218,normalised score
+Fig 2,A,Learned model,Sample19,0.5363047678415142,normalised score
+Fig 2,A,Learned model,Sample20,0.4529732463340217,normalised score
+Fig 2,C,Real embryos,Sample04,4.085207706948746,%
+Fig 2,C,Real embryos,Sample05,4.092299319417323,%
+Fig 2,C,Real embryos,Sample06,2.984549041366917,%
+Fig 2,C,Real embryos,Sample07,3.1245538420691625,%
+Fig 2,C,Real embryos,Sample08,2.612356794739955,%
+Fig 2,C,Real embryos,Sample09,2.3622187503447205,%
+Fig 2,C,Real embryos,Sample10,2.556669415778522,%
+Fig 2,C,Real embryos,Sample11,2.034623613527839,%
+Fig 2,C,Real embryos,Sample12,2.3961939670886174,%
+Fig 2,C,Real embryos,Sample13,2.7672212998687282,%
+Fig 2,C,Real embryos,Sample14,2.441057522520826,%
+Fig 2,C,Real embryos,Sample15,4.208960576405745,%
+Fig 2,C,Real embryos,Sample16,2.2176552019423776,%
+Fig 2,C,Real embryos,Sample17,2.9276236398314657,%
+Fig 2,C,Real embryos,Sample18,2.136274162898769,%
+Fig 2,C,Real embryos,Sample19,1.9229038526403157,%
+Fig 2,C,Real embryos,Sample20,2.113310457612621,%
+Fig 2,C,"Lookup, known division times",Sample04,23.36024011053238,%
+Fig 2,C,"Lookup, known division times",Sample05,23.963104299171544,%
+Fig 2,C,"Lookup, known division times",Sample06,21.07632332558135,%
+Fig 2,C,"Lookup, known division times",Sample07,20.815315962646668,%
+Fig 2,C,"Lookup, known division times",Sample08,21.509832419678904,%
+Fig 2,C,"Lookup, known division times",Sample09,20.18795138870783,%
+Fig 2,C,"Lookup, known division times",Sample10,21.383725727674292,%
+Fig 2,C,"Lookup, known division times",Sample11,20.602210881612315,%
+Fig 2,C,"Lookup, known division times",Sample12,21.73503159843645,%
+Fig 2,C,"Lookup, known division times",Sample13,22.019573471294997,%
+Fig 2,C,"Lookup, known division times",Sample14,22.082415081101818,%
+Fig 2,C,"Lookup, known division times",Sample15,20.846677467821863,%
+Fig 2,C,"Lookup, known division times",Sample16,21.097658757032473,%
+Fig 2,C,"Lookup, known division times",Sample17,19.96555727896657,%
+Fig 2,C,"Lookup, known division times",Sample18,20.516318092897727,%
+Fig 2,C,"Lookup, known division times",Sample19,19.601802435514927,%
+Fig 2,C,"Lookup, known division times",Sample20,21.086650272312756,%
+Fig 2,C,"Lookup, causal",Sample04,23.466301967108507,%
+Fig 2,C,"Lookup, causal",Sample05,24.203300735609904,%
+Fig 2,C,"Lookup, causal",Sample06,20.989769659615227,%
+Fig 2,C,"Lookup, causal",Sample07,21.01940527342183,%
+Fig 2,C,"Lookup, causal",Sample08,21.64573076792027,%
+Fig 2,C,"Lookup, causal",Sample09,20.236627579719258,%
+Fig 2,C,"Lookup, causal",Sample10,21.257734018630014,%
+Fig 2,C,"Lookup, causal",Sample11,20.572803913026227,%
+Fig 2,C,"Lookup, causal",Sample12,21.78184112070989,%
+Fig 2,C,"Lookup, causal",Sample13,22.08666168197525,%
+Fig 2,C,"Lookup, causal",Sample14,22.05047492879658,%
+Fig 2,C,"Lookup, causal",Sample15,20.794290455547475,%
+Fig 2,C,"Lookup, causal",Sample16,20.99065318265812,%
+Fig 2,C,"Lookup, causal",Sample17,19.82157281592988,%
+Fig 2,C,"Lookup, causal",Sample18,20.398000711757508,%
+Fig 2,C,"Lookup, causal",Sample19,19.576926166565567,%
+Fig 2,C,"Lookup, causal",Sample20,20.99170740823934,%
+Fig 2,C,Learned model,Sample04,2.3965361944643453,%
+Fig 2,C,Learned model,Sample05,2.254703561219581,%
+Fig 2,C,Learned model,Sample06,1.749081253113831,%
+Fig 2,C,Learned model,Sample07,1.8514238061200645,%
+Fig 2,C,Learned model,Sample08,1.9002956932249528,%
+Fig 2,C,Learned model,Sample09,1.774604663480761,%
+Fig 2,C,Learned model,Sample10,2.0452676916363632,%
+Fig 2,C,Learned model,Sample11,1.7828935028823003,%
+Fig 2,C,Learned model,Sample12,2.2608257445527205,%
+Fig 2,C,Learned model,Sample13,1.7260714077911479,%
+Fig 2,C,Learned model,Sample14,2.7941830851162726,%
+Fig 2,C,Learned model,Sample15,3.899805798895185,%
+Fig 2,C,Learned model,Sample16,1.977725987890435,%
+Fig 2,C,Learned model,Sample17,2.7493265235856934,%
+Fig 2,C,Learned model,Sample18,1.9965030419351295,%
+Fig 2,C,Learned model,Sample19,1.6957055113944852,%
+Fig 2,C,Learned model,Sample20,2.046462825469908,%
+Fig 2,B,learned minus lookup,Sample11,-0.0074044622252009695,normalised score
+Fig 2,B,learned minus lookup,Sample20,-0.006852765578404074,normalised score
+Fig 2,B,learned minus lookup,Sample05,-0.004480428188222992,normalised score
+Fig 2,B,learned minus lookup,Sample06,-0.003558563442556506,normalised score
+Fig 2,B,learned minus lookup,Sample13,-0.002262833956796051,normalised score
+Fig 2,B,learned minus lookup,Sample14,-0.0006865049687744262,normalised score
+Fig 2,B,learned minus lookup,Sample08,-4.556228043747779e-05,normalised score
+Fig 2,B,learned minus lookup,Sample04,8.799189837560562e-05,normalised score
+Fig 2,B,learned minus lookup,Sample16,0.00012029625128622268,normalised score
+Fig 2,B,learned minus lookup,Sample12,0.0011307164507045886,normalised score
+Fig 2,B,learned minus lookup,Sample18,0.0036291370137307545,normalised score
+Fig 2,B,learned minus lookup,Sample17,0.008059249013888289,normalised score
+Fig 2,B,learned minus lookup,Sample09,0.008790892866485822,normalised score
+Fig 2,B,learned minus lookup,Sample10,0.014429160168619087,normalised score
+Fig 2,B,learned minus lookup,Sample07,0.01669599338862049,normalised score
+Fig 2,B,learned minus lookup,Sample15,0.022030202471236215,normalised score
+Fig 2,B,learned minus lookup,Sample19,0.022964103157628906,normalised score
+Fig 3,A,CShaper internal probe,Sample05,0.0029832374127828354,normalised score
+Fig 3,A,CShaper internal probe,Sample06,-0.01448374728734636,normalised score
+Fig 3,A,CShaper internal probe,Sample07,-0.017081370739967627,normalised score
+Fig 3,A,CShaper internal probe,Sample09,0.007875336084663731,normalised score
+Fig 3,A,CShaper internal probe,Sample10,-0.014940179740236648,normalised score
+Fig 3,A,CShaper internal probe,Sample11,-0.019477601689164403,normalised score
+Fig 3,A,CShaper internal probe,Sample12,-0.016409922802871346,normalised score
+Fig 3,A,CShaper internal probe,Sample13,-0.009879124817115503,normalised score
+Fig 3,A,CShaper internal probe,Sample14,-0.015478993532558882,normalised score
+Fig 3,A,CShaper internal probe,Sample15,-0.013431263094699886,normalised score
+Fig 3,A,CShaper internal probe,Sample16,-0.017360092062503885,normalised score
+Fig 3,A,CShaper internal probe,Sample17,-0.0067953684656930635,normalised score
+Fig 3,A,CShaper internal probe,Sample19,-0.011565903241813169,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB07,0.003780413926190662,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB08,0.003489988886176576,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB09,-0.007296244676483599,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB10,-0.007983761953373802,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB11,-0.006568910868672173,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB12,0.001340934938010907,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB13,-0.0009554998394972758,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB14,0.019776090135961488,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB15,0.005409654583174772,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB16,0.007404967308146437,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB17,-0.0006306639140407633,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB18,0.006719078497382069,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB19,-0.003005542111384929,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB20,0.005949661999841704,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB21,-0.001687768029769221,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB22,0.005346873669290209,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB23,-0.0010094925482496686,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB24,0.001208162808739699,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB26,-0.005210633079171023,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB27,0.004656288702551081,normalised score
+Fig 3,A,"Li 2019 compressed, external",EMB28,0.020268985747317614,normalised score
+Fig 3,A,"Li 2019 uncompressed, within-source",uncompressed-EMB03,-0.012690036690712059,normalised score
+Fig 3,A,"Li 2019 uncompressed, within-source",uncompressed-EMB04,-0.00990469231034441,normalised score
+Fig 3,A,"Li 2019 uncompressed, within-source",uncompressed-EMB05,0.008952121434969929,normalised score
+Fig 3,A,"Li 2019 uncompressed, within-source",uncompressed-EMB06,-0.015173142074818458,normalised score
+Fig 3,A,"Li 2019 uncompressed, within-source",uncompressed-EMB07,-0.011855460565606157,normalised score
+Fig 3,A,"Li 2019 uncompressed, within-source",uncompressed-EMB08,-0.01402979268724247,normalised score
+Fig 3,A,"Li 2019 uncompressed, within-source",uncompressed-EMB09,-0.01819034687739396,normalised score
+Fig 3,A,"Li 2019 uncompressed, within-source",uncompressed-EMB10,-0.0058502946601857175,normalised score
+Fig 3,B,"CMap, within-source",WT_Sample1,-0.03389735677039939,um
+Fig 3,B,"CMap, within-source",WT_Sample2,-0.043809124634176966,um
+Fig 3,B,"CMap, within-source",WT_Sample3,-0.04281208293446238,um
+Fig 3,B,"CMap, within-source",WT_Sample4,-0.019979992237770423,um
+Fig 3,B,"CMap, within-source",WT_Sample5,-0.01868605409466792,um
+Fig 3,B,"CMap, within-source",WT_Sample6,-0.014288780549055276,um
+Fig 3,B,"CMap, within-source",WT_Sample7,-0.021102742426397928,um
+Fig 3,B,"CMap, within-source",WT_Sample8,-0.02257176728387096,um
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample05,0.017937219607530475,normalised score
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample06,0.007618128250691969,normalised score
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample07,-0.0007282467377766055,normalised score
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample09,-0.0030611972089698014,normalised score
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample10,-0.006803604842984368,normalised score
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample11,0.01320570030714674,normalised score
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample12,0.014717611906984729,normalised score
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample13,0.006937056766943117,normalised score
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample14,-0.0033654266952891643,normalised score
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample15,-0.008920673818651692,normalised score
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample16,-0.007317228157150302,normalised score
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample17,0.0018089810820079988,normalised score
+Fig 3,C,"CShaper internal probe, 10–40 min",Sample19,-0.0009727769404409559,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample05,0.021424067120222823,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample06,-0.01051999266556325,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample07,-0.011254630791137088,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample09,0.0315673931152356,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample10,-0.018916749680348066,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample11,-0.023736599230930633,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample12,-0.025875546775619984,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample13,-0.0033653736557411884,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample14,-0.0066619350220668005,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample15,-0.0003502480811191644,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample16,-0.01690257018040764,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample17,-0.017032445532802365,normalised score
+Fig 3,C,"CShaper internal probe, 50–90 min",Sample19,-0.00019836385748406293,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample05,-0.010836769615961472,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample06,-0.02432249958380689,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample07,-0.025676479444778078,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample09,0.001083140450270359,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample10,-0.016091402457368786,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample11,-0.029426530805201856,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample12,-0.02342646998247855,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample13,-0.01895489592103433,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample14,-0.023891680796334913,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample15,-0.021017393292163067,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample16,-0.0212200070654035,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample17,-0.005271005997989353,normalised score
+Fig 3,C,"CShaper internal probe, 100–200 min",Sample19,-0.020585012526098123,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB07,0.03926330615778606,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB08,0.031755642457519384,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB09,0.0020290235612707708,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB10,0.011616288637058991,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB11,0.0025058794088105296,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB12,0.017382712479234286,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB13,0.017333578766215774,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB14,0.034193035752953405,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB15,0.014536258371795618,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB16,0.014760157720138611,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB17,0.014956004758950203,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB18,0.025092744209435303,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB19,0.013816548387205252,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB20,0.025055888466571696,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB21,0.0026019430062759197,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB22,0.028321854139494063,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB23,0.021600018371769725,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB24,0.018763699101311593,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB26,0.012801884213174963,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB27,0.02187316426159991,normalised score
+Fig 3,C,"Li 2019 compressed, external, 10–40 min",EMB28,0.031002659991426373,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB07,0.015777857649058702,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB08,0.006305917909443792,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB09,0.0021291937229620528,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB10,-0.0063319982465605,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB11,0.007407794620378438,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB12,0.009682602830143772,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB13,5.740557457145634e-05,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB14,0.021071123114472456,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB15,0.01456028341825577,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB16,0.01336451807196426,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB17,0.0008702944235665644,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB18,0.014240466995112722,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB19,0.0035314105394775863,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB20,0.0012783665360865948,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB21,0.011623013413534,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB22,0.007375437639179583,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB23,0.00043660953930579893,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB24,0.008900821757171995,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB26,-0.0006607890841596742,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB27,0.02315118334195665,normalised score
+Fig 3,C,"Li 2019 compressed, external, 50–90 min",EMB28,0.0012619001087083026,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB07,-0.014575839486602238,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB08,-0.008068398332160553,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB09,-0.014971541489960383,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB10,-0.015861854762082683,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB11,-0.01622188255550705,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB12,-0.008284105937039987,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB13,-0.008066485429787718,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB14,0.013944913103186907,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB15,-0.0020684871740874744,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB16,0.0020214659020503234,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB17,-0.006980797221313728,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB18,-0.003381067442332908,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB19,-0.01209400804308225,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB20,0.0011252594045561004,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB21,-0.009298018153468979,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB22,-0.003929739215278949,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB23,-0.009888452013509075,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB24,-0.008672331728755478,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB26,-0.013828750274120227,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB27,-0.010011163609559892,normalised score
+Fig 3,C,"Li 2019 compressed, external, 100–200 min",EMB28,0.02500541585791871,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 10–40 min",uncompressed-EMB03,0.005049501257466504,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 10–40 min",uncompressed-EMB04,-0.01269805217868003,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 10–40 min",uncompressed-EMB05,0.0037600878770491786,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 10–40 min",uncompressed-EMB06,-0.0035744231514514,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 10–40 min",uncompressed-EMB07,-0.0030660915522396914,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 10–40 min",uncompressed-EMB08,-0.006619030513697721,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 10–40 min",uncompressed-EMB09,-0.007081338346915045,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 10–40 min",uncompressed-EMB10,-0.004822653323582449,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 50–90 min",uncompressed-EMB03,-0.014342559056339521,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 50–90 min",uncompressed-EMB04,-0.004670787093420947,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 50–90 min",uncompressed-EMB05,0.025242193807933244,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 50–90 min",uncompressed-EMB06,-0.007888542600889115,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 50–90 min",uncompressed-EMB07,-0.017613065026583663,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 50–90 min",uncompressed-EMB08,-0.0065277490969365415,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 50–90 min",uncompressed-EMB09,-0.022539547830948192,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 50–90 min",uncompressed-EMB10,-0.0008504804469393612,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 100–200 min",uncompressed-EMB03,-0.018389631232946402,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 100–200 min",uncompressed-EMB04,-0.011267972911369384,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 100–200 min",uncompressed-EMB05,0.003435555286503078,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 100–200 min",uncompressed-EMB06,-0.022702039626010917,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 100–200 min",uncompressed-EMB07,-0.012434501815476673,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 100–200 min",uncompressed-EMB08,-0.020134635109579413,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 100–200 min",uncompressed-EMB09,-0.020253076818679883,normalised score
+Fig 3,C,"Li 2019 uncompressed, within-source, 100–200 min",uncompressed-EMB10,-0.008496625243153422,normalised score
+Fig 3,C,"CMap, within-source, 10–40 min",WT_Sample1,-0.0038415109371435774,normalised score
+Fig 3,C,"CMap, within-source, 10–40 min",WT_Sample2,-0.01877460281798249,normalised score
+Fig 3,C,"CMap, within-source, 10–40 min",WT_Sample3,-0.021315531642590146,normalised score
+Fig 3,C,"CMap, within-source, 10–40 min",WT_Sample4,0.019154001138780297,normalised score
+Fig 3,C,"CMap, within-source, 10–40 min",WT_Sample5,-0.003482853034983635,normalised score
+Fig 3,C,"CMap, within-source, 10–40 min",WT_Sample6,0.004153707975619425,normalised score
+Fig 3,C,"CMap, within-source, 10–40 min",WT_Sample7,0.00864202511291956,normalised score
+Fig 3,C,"CMap, within-source, 10–40 min",WT_Sample8,0.0021352077742845532,normalised score
+Fig 3,C,"CMap, within-source, 50–90 min",WT_Sample1,-0.009822390900342315,normalised score
+Fig 3,C,"CMap, within-source, 50–90 min",WT_Sample2,-0.014342309354122451,normalised score
+Fig 3,C,"CMap, within-source, 50–90 min",WT_Sample3,-0.014186538850037289,normalised score
+Fig 3,C,"CMap, within-source, 50–90 min",WT_Sample4,-0.007822494020019333,normalised score
+Fig 3,C,"CMap, within-source, 50–90 min",WT_Sample5,0.0016467151154135884,normalised score
+Fig 3,C,"CMap, within-source, 50–90 min",WT_Sample6,-0.007603718062967113,normalised score
+Fig 3,C,"CMap, within-source, 50–90 min",WT_Sample7,0.004467880095027299,normalised score
+Fig 3,C,"CMap, within-source, 50–90 min",WT_Sample8,-0.010410916067913722,normalised score
+Fig 3,C,"CMap, within-source, 100–200 min",WT_Sample1,-0.01357729484303738,normalised score
+Fig 3,C,"CMap, within-source, 100–200 min",WT_Sample2,-0.01349968135490609,normalised score
+Fig 3,C,"CMap, within-source, 100–200 min",WT_Sample3,-0.011667956876182162,normalised score
+Fig 3,C,"CMap, within-source, 100–200 min",WT_Sample4,-0.012954856967999195,normalised score
+Fig 3,C,"CMap, within-source, 100–200 min",WT_Sample5,-0.010356037501366488,normalised score
+Fig 3,C,"CMap, within-source, 100–200 min",WT_Sample6,-0.006457018490405253,normalised score
+Fig 3,C,"CMap, within-source, 100–200 min",WT_Sample7,-0.01733962966004421,normalised score
+Fig 3,C,"CMap, within-source, 100–200 min",WT_Sample8,-0.008519220604367161,normalised score
+Fig 4,A,26-28 nuclei,Sample04,-0.02461971760029355,normalised score
+Fig 4,A,26-28 nuclei,Sample05,-0.039141640968746574,normalised score
+Fig 4,A,26-28 nuclei,Sample06,-0.07889145270889147,normalised score
+Fig 4,A,26-28 nuclei,Sample07,-0.07642409558936045,normalised score
+Fig 4,A,26-28 nuclei,Sample08,-0.12813957543064344,normalised score
+Fig 4,A,26-28 nuclei,Sample09,0.0036539835398626086,normalised score
+Fig 4,A,26-28 nuclei,Sample10,-0.07004913522411846,normalised score
+Fig 4,A,26-28 nuclei,Sample11,-0.06047084510172908,normalised score
+Fig 4,A,26-28 nuclei,Sample12,-0.1508094340120117,normalised score
+Fig 4,A,26-28 nuclei,Sample13,0.03396603920002839,normalised score
+Fig 4,A,26-28 nuclei,Sample14,-0.17490603930125906,normalised score
+Fig 4,A,26-28 nuclei,Sample15,-0.12646629931746853,normalised score
+Fig 4,A,26-28 nuclei,Sample16,-0.1592755473109181,normalised score
+Fig 4,A,26-28 nuclei,Sample17,-0.018377655524874695,normalised score
+Fig 4,A,26-28 nuclei,Sample18,-0.07949997693712256,normalised score
+Fig 4,A,26-28 nuclei,Sample19,-0.007156236426111797,normalised score
+Fig 4,A,26-28 nuclei,Sample20,-0.16650699857483386,normalised score
+Fig 4,A,44-45 nuclei,Sample04,0.16183445150861686,normalised score
+Fig 4,A,44-45 nuclei,Sample05,0.07879922768254968,normalised score
+Fig 4,A,44-45 nuclei,Sample06,0.01289621688088997,normalised score
+Fig 4,A,44-45 nuclei,Sample07,0.09059920645177001,normalised score
+Fig 4,A,44-45 nuclei,Sample08,0.07426296283662784,normalised score
+Fig 4,A,44-45 nuclei,Sample09,-0.008265665984763495,normalised score
+Fig 4,A,44-45 nuclei,Sample10,0.0425724238815982,normalised score
+Fig 4,A,44-45 nuclei,Sample11,0.052121943094976204,normalised score
+Fig 4,A,44-45 nuclei,Sample12,0.040349276911645464,normalised score
+Fig 4,A,44-45 nuclei,Sample13,0.0924453530897415,normalised score
+Fig 4,A,44-45 nuclei,Sample14,-0.023293325481867563,normalised score
+Fig 4,A,44-45 nuclei,Sample15,0.05215542833596846,normalised score
+Fig 4,A,44-45 nuclei,Sample16,-0.03452350841166646,normalised score
+Fig 4,A,44-45 nuclei,Sample17,0.14575181048401728,normalised score
+Fig 4,A,44-45 nuclei,Sample18,0.08444427142950184,normalised score
+Fig 4,A,44-45 nuclei,Sample19,0.09603413522594217,normalised score
+Fig 4,A,44-45 nuclei,Sample20,0.0021047508581376866,normalised score
+Fig 4,A,Mean of both (primary),Sample04,0.06860736695416166,normalised score
+Fig 4,A,Mean of both (primary),Sample05,0.019828793356901554,normalised score
+Fig 4,A,Mean of both (primary),Sample06,-0.03299761791400075,normalised score
+Fig 4,A,Mean of both (primary),Sample07,0.0070875554312047825,normalised score
+Fig 4,A,Mean of both (primary),Sample08,-0.026938306297007802,normalised score
+Fig 4,A,Mean of both (primary),Sample09,-0.002305841222450443,normalised score
+Fig 4,A,Mean of both (primary),Sample10,-0.013738355671260128,normalised score
+Fig 4,A,Mean of both (primary),Sample11,-0.004174451003376437,normalised score
+Fig 4,A,Mean of both (primary),Sample12,-0.05523007855018311,normalised score
+Fig 4,A,Mean of both (primary),Sample13,0.06320569614488494,normalised score
+Fig 4,A,Mean of both (primary),Sample14,-0.0990996823915633,normalised score
+Fig 4,A,Mean of both (primary),Sample15,-0.03715543549075004,normalised score
+Fig 4,A,Mean of both (primary),Sample16,-0.09689952786129227,normalised score
+Fig 4,A,Mean of both (primary),Sample17,0.0636870774795713,normalised score
+Fig 4,A,Mean of both (primary),Sample18,0.002472147246189639,normalised score
+Fig 4,A,Mean of both (primary),Sample19,0.04443894939991519,normalised score
+Fig 4,A,Mean of both (primary),Sample20,-0.08220112385834809,normalised score
+Fig 4,B,4–11 nuclei,Sample04 | 8,0.8490370607734172,Dice
+Fig 4,B,4–11 nuclei,Sample08 | 7,0.8358891221729078,Dice
+Fig 4,B,4–11 nuclei,Sample09 | 8,0.827251671546563,Dice
+Fig 4,B,4–11 nuclei,Sample12 | 8,0.8204525642127862,Dice
+Fig 4,B,4–11 nuclei,Sample13 | 9,0.8495187687258274,Dice
+Fig 4,B,4–11 nuclei,Sample14 | 11,0.8224520495735346,Dice
+Fig 4,B,4–11 nuclei,Sample15 | 20,0.8650164032209962,Dice
+Fig 4,B,4–11 nuclei,Sample17 | 8,0.8369443694831555,Dice
+Fig 4,B,4–11 nuclei,Sample18 | 7,0.8300352551433848,Dice
+Fig 4,B,4–11 nuclei,Sample19 | 8,0.8172886113934466,Dice
+Fig 4,B,12–23 nuclei,Sample04 | 18,0.8379902221273932,Dice
+Fig 4,B,12–23 nuclei,Sample05 | 23,0.8220094205724962,Dice
+Fig 4,B,12–23 nuclei,Sample06 | 26,0.8493514776298434,Dice
+Fig 4,B,12–23 nuclei,Sample07 | 31,0.8397215706810301,Dice
+Fig 4,B,12–23 nuclei,Sample08 | 21,0.8306494272270502,Dice
+Fig 4,B,12–23 nuclei,Sample09 | 22,0.8188645185570418,Dice
+Fig 4,B,12–23 nuclei,Sample10 | 24,0.8363765001182709,Dice
+Fig 4,B,12–23 nuclei,Sample11 | 25,0.8492041554345195,Dice
+Fig 4,B,12–23 nuclei,Sample12 | 23,0.8320279794543803,Dice
+Fig 4,B,12–23 nuclei,Sample13 | 19,0.8217770398499016,Dice
+Fig 4,B,12–23 nuclei,Sample14 | 22,0.832679025940865,Dice
+Fig 4,B,12–23 nuclei,Sample15 | 33,0.8270207712015607,Dice
+Fig 4,B,12–23 nuclei,Sample16 | 21,0.8152101995443635,Dice
+Fig 4,B,12–23 nuclei,Sample17 | 21,0.8336073687824777,Dice
+Fig 4,B,12–23 nuclei,Sample18 | 22,0.8433795864360902,Dice
+Fig 4,B,12–23 nuclei,Sample19 | 21,0.8088904558158467,Dice
+Fig 4,B,12–23 nuclei,Sample20 | 26,0.831378779829753,Dice
+Fig 4,B,24–49 nuclei,Sample04 | 34,0.8481301269344406,Dice
+Fig 4,B,24–49 nuclei,Sample05 | 42,0.8076045297638865,Dice
+Fig 4,B,24–49 nuclei,Sample06 | 45,0.8265273902773917,Dice
+Fig 4,B,24–49 nuclei,Sample07 | 51,0.8178445702356724,Dice
+Fig 4,B,24–49 nuclei,Sample08 | 38,0.8438447304816163,Dice
+Fig 4,B,24–49 nuclei,Sample09 | 39,0.8043704418263362,Dice
+Fig 4,B,24–49 nuclei,Sample10 | 40,0.817291835906007,Dice
+Fig 4,B,24–49 nuclei,Sample11 | 43,0.8415754150476863,Dice
+Fig 4,B,24–49 nuclei,Sample12 | 39,0.8309648954347134,Dice
+Fig 4,B,24–49 nuclei,Sample13 | 36,0.8066334449799853,Dice
+Fig 4,B,24–49 nuclei,Sample14 | 39,0.8397313242818703,Dice
+Fig 4,B,24–49 nuclei,Sample15 | 53,0.8401295285804463,Dice
+Fig 4,B,24–49 nuclei,Sample16 | 42,0.8194710303397501,Dice
+Fig 4,B,24–49 nuclei,Sample17 | 42,0.831448713406553,Dice
+Fig 4,B,24–49 nuclei,Sample18 | 39,0.8470167103334221,Dice
+Fig 4,B,24–49 nuclei,Sample19 | 39,0.8262723818906761,Dice
+Fig 4,B,24–49 nuclei,Sample20 | 45,0.8332807074018086,Dice
+Fig 4,C,4–11 nuclei,Sample04 | 5,0.9000101864113272,Dice
+Fig 4,C,4–11 nuclei,Sample05 | 16,0.9122935370269332,Dice
+Fig 4,C,4–11 nuclei,Sample06 | 16,0.9096082485335416,Dice
+Fig 4,C,4–11 nuclei,Sample07 | 21,0.9042500199863478,Dice
+Fig 4,C,4–11 nuclei,Sample08 | 11,0.9088381498020052,Dice
+Fig 4,C,4–11 nuclei,Sample09 | 12,0.9123994512500982,Dice
+Fig 4,C,4–11 nuclei,Sample10 | 14,0.9240929225204053,Dice
+Fig 4,C,4–11 nuclei,Sample11 | 15,0.8951460885956645,Dice
+Fig 4,C,4–11 nuclei,Sample12 | 14,0.9128593610313838,Dice
+Fig 4,C,4–11 nuclei,Sample13 | 12,0.9130429760371485,Dice
+Fig 4,C,4–11 nuclei,Sample14 | 14,0.9143857055130598,Dice
+Fig 4,C,4–11 nuclei,Sample15 | 24,0.9205064523375683,Dice
+Fig 4,C,4–11 nuclei,Sample16 | 14,0.910283453434279,Dice
+Fig 4,C,4–11 nuclei,Sample17 | 14,0.9178854993731718,Dice
+Fig 4,C,4–11 nuclei,Sample18 | 12,0.9215964539349727,Dice
+Fig 4,C,4–11 nuclei,Sample19 | 12,0.9110543610474018,Dice
+Fig 4,C,4–11 nuclei,Sample20 | 16,0.9189149960229681,Dice
+Fig 4,C,12–23 nuclei,Sample04 | 15,0.8980128659434117,Dice
+Fig 4,C,12–23 nuclei,Sample05 | 28,0.9036627607958806,Dice
+Fig 4,C,12–23 nuclei,Sample06 | 23,0.8930189407534316,Dice
+Fig 4,C,12–23 nuclei,Sample07 | 36,0.9095775762945091,Dice
+Fig 4,C,12–23 nuclei,Sample08 | 17,0.9080043413376747,Dice
+Fig 4,C,12–23 nuclei,Sample09 | 18,0.8993470115537993,Dice
+Fig 4,C,12–23 nuclei,Sample10 | 20,0.9103134119160865,Dice
+Fig 4,C,12–23 nuclei,Sample11 | 28,0.9118598399483464,Dice
+Fig 4,C,12–23 nuclei,Sample12 | 20,0.899786465952527,Dice
+Fig 4,C,12–23 nuclei,Sample13 | 16,0.901513749797627,Dice
+Fig 4,C,12–23 nuclei,Sample14 | 25,0.9076665305436115,Dice
+Fig 4,C,12–23 nuclei,Sample15 | 36,0.9026923369028632,Dice
+Fig 4,C,12–23 nuclei,Sample16 | 24,0.889881246189135,Dice
+Fig 4,C,12–23 nuclei,Sample17 | 25,0.894953893762244,Dice
+Fig 4,C,12–23 nuclei,Sample18 | 19,0.902073732718894,Dice
+Fig 4,C,12–23 nuclei,Sample19 | 18,0.8971595696613709,Dice
+Fig 4,C,12–23 nuclei,Sample20 | 22,0.9041724625687438,Dice
+Fig 4,C,24–49 nuclei,Sample04 | 42,0.9112738857933874,Dice
+Fig 4,C,24–49 nuclei,Sample05 | 45,0.9008628477089369,Dice
+Fig 4,C,24–49 nuclei,Sample06 | 42,0.8935297639117301,Dice
+Fig 4,C,24–49 nuclei,Sample07 | 54,0.90338407184625,Dice
+Fig 4,C,24–49 nuclei,Sample08 | 41,0.9076664956530179,Dice
+Fig 4,C,24–49 nuclei,Sample09 | 42,0.9004555214914295,Dice
+Fig 4,C,24–49 nuclei,Sample10 | 43,0.9040446091422942,Dice
+Fig 4,C,24–49 nuclei,Sample11 | 46,0.9104752618182279,Dice
+Fig 4,C,24–49 nuclei,Sample12 | 42,0.9071437685703349,Dice
+Fig 4,C,24–49 nuclei,Sample13 | 39,0.9053979839495456,Dice
+Fig 4,C,24–49 nuclei,Sample14 | 42,0.9063214248310446,Dice
+Fig 4,C,24–49 nuclei,Sample15 | 50,0.9063718024831574,Dice
+Fig 4,C,24–49 nuclei,Sample16 | 45,0.9004520371022661,Dice
+Fig 4,C,24–49 nuclei,Sample17 | 46,0.9051174684353525,Dice
+Fig 4,C,24–49 nuclei,Sample18 | 42,0.9117718666308752,Dice
+Fig 4,C,24–49 nuclei,Sample19 | 42,0.9023586877187292,Dice
+Fig 4,C,24–49 nuclei,Sample20 | 41,0.904334225644419,Dice
+Fig 4,D,sample to observation,Sample04 | early,-0.23790422852489312,normalised distance
+Fig 4,D,sample to observation,Sample04 | late,0.0008634487038097216,normalised distance
+Fig 4,D,sample to observation,Sample05 | early,-0.3862054223975284,normalised distance
+Fig 4,D,sample to observation,Sample05 | late,-0.012340563561338058,normalised distance
+Fig 4,D,sample to observation,Sample06 | early,-0.06792635806411651,normalised distance
+Fig 4,D,sample to observation,Sample06 | late,0.04667525932392902,normalised distance
+Fig 4,D,sample to observation,Sample07 | early,-0.1177527297081471,normalised distance
+Fig 4,D,sample to observation,Sample07 | late,0.011935845276400237,normalised distance
+Fig 4,D,sample to observation,Sample08 | early,-0.32118229140851806,normalised distance
+Fig 4,D,sample to observation,Sample08 | late,-0.14173137602920738,normalised distance
+Fig 4,D,sample to observation,Sample09 | early,-0.08828102549226546,normalised distance
+Fig 4,D,sample to observation,Sample09 | late,-0.1912389699067094,normalised distance
+Fig 4,D,sample to observation,Sample10 | early,-0.04541021037709303,normalised distance
+Fig 4,D,sample to observation,Sample10 | late,-0.09776811642425143,normalised distance
+Fig 4,D,sample to observation,Sample11 | early,-0.13117211894723058,normalised distance
+Fig 4,D,sample to observation,Sample11 | late,-0.15511768699478035,normalised distance
+Fig 4,D,sample to observation,Sample12 | early,-0.12199132676872892,normalised distance
+Fig 4,D,sample to observation,Sample12 | late,0.06712909741586404,normalised distance
+Fig 4,D,sample to observation,Sample13 | early,0.020451770975304928,normalised distance
+Fig 4,D,sample to observation,Sample13 | late,0.032584136846173894,normalised distance
+Fig 4,D,sample to observation,Sample14 | early,-0.5889126305771795,normalised distance
+Fig 4,D,sample to observation,Sample14 | late,-0.46218173303313126,normalised distance
+Fig 4,D,sample to observation,Sample15 | early,-0.3579484939439985,normalised distance
+Fig 4,D,sample to observation,Sample15 | late,-0.3612279978217039,normalised distance
+Fig 4,D,sample to observation,Sample16 | early,-0.1703760605054574,normalised distance
+Fig 4,D,sample to observation,Sample16 | late,-0.16470487678779033,normalised distance
+Fig 4,D,sample to observation,Sample17 | early,-0.285898765491138,normalised distance
+Fig 4,D,sample to observation,Sample17 | late,0.07041542257683453,normalised distance
+Fig 4,D,sample to observation,Sample18 | early,-0.20224666580114548,normalised distance
+Fig 4,D,sample to observation,Sample18 | late,-0.20510579757070357,normalised distance
+Fig 4,D,sample to observation,Sample19 | early,-0.07708683408797956,normalised distance
+Fig 4,D,sample to observation,Sample19 | late,0.12264937773024043,normalised distance
+Fig 4,D,sample to observation,Sample20 | early,-0.05986889127283446,normalised distance
+Fig 4,D,sample to observation,Sample20 | late,-0.05719223302794263,normalised distance
+Fig 4,D,sample to sample,Sample04 | early,-0.40889283621531347,normalised distance
+Fig 4,D,sample to sample,Sample04 | late,-0.4082210974772167,normalised distance
+Fig 4,D,sample to sample,Sample05 | early,-0.49320841445928165,normalised distance
+Fig 4,D,sample to sample,Sample05 | late,-0.4719221888064953,normalised distance
+Fig 4,D,sample to sample,Sample06 | early,-0.5392520401803567,normalised distance
+Fig 4,D,sample to sample,Sample06 | late,-0.48847972658204886,normalised distance
+Fig 4,D,sample to sample,Sample07 | early,-0.5147307349003153,normalised distance
+Fig 4,D,sample to sample,Sample07 | late,-0.4635485577461951,normalised distance
+Fig 4,D,sample to sample,Sample08 | early,-0.5230074981633783,normalised distance
+Fig 4,D,sample to sample,Sample08 | late,-0.5253364204448809,normalised distance
+Fig 4,D,sample to sample,Sample09 | early,-0.3465921549150195,normalised distance
+Fig 4,D,sample to sample,Sample09 | late,-0.32088354252238727,normalised distance
+Fig 4,D,sample to sample,Sample10 | early,-0.40034566125496585,normalised distance
+Fig 4,D,sample to sample,Sample10 | late,-0.382404094648622,normalised distance
+Fig 4,D,sample to sample,Sample11 | early,-0.49178093977309634,normalised distance
+Fig 4,D,sample to sample,Sample11 | late,-0.47467120086648307,normalised distance
+Fig 4,D,sample to sample,Sample12 | early,-0.4077661249650313,normalised distance
+Fig 4,D,sample to sample,Sample12 | late,-0.4285650956388476,normalised distance
+Fig 4,D,sample to sample,Sample13 | early,-0.4012461431855314,normalised distance
+Fig 4,D,sample to sample,Sample13 | late,-0.36433373579673334,normalised distance
+Fig 4,D,sample to sample,Sample14 | early,-0.47121567449556356,normalised distance
+Fig 4,D,sample to sample,Sample14 | late,-0.4726027233166723,normalised distance
+Fig 4,D,sample to sample,Sample15 | early,-0.37654970876846316,normalised distance
+Fig 4,D,sample to sample,Sample15 | late,-0.3565448299742333,normalised distance
+Fig 4,D,sample to sample,Sample16 | early,-0.35654484794634445,normalised distance
+Fig 4,D,sample to sample,Sample16 | late,-0.3739795240855286,normalised distance
+Fig 4,D,sample to sample,Sample17 | early,-0.44149934473119834,normalised distance
+Fig 4,D,sample to sample,Sample17 | late,-0.4200273168434472,normalised distance
+Fig 4,D,sample to sample,Sample18 | early,-0.42388315235307406,normalised distance
+Fig 4,D,sample to sample,Sample18 | late,-0.4401472455209128,normalised distance
+Fig 4,D,sample to sample,Sample19 | early,-0.4256875986657015,normalised distance
+Fig 4,D,sample to sample,Sample19 | late,-0.40036238354532205,normalised distance
+Fig 4,D,sample to sample,Sample20 | early,-0.3696231287256493,normalised distance
+Fig 4,D,sample to sample,Sample20 | late,-0.3367410660072805,normalised distance
