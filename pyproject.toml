@@ -10,6 +10,7 @@ requires-python = ">=3.11"
 dependencies = [
     "numpy",
     "scipy",
+    "scikit-image",
     "pandas",
     "h5py",
     "nibabel",

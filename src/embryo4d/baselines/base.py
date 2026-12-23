@@ -26,6 +26,7 @@ class TrainTables:
     frame: str = "centered"
     mode: str = "B2"
     holdout_descendants: frozenset[str] = frozenset()
+    dt_by_embryo: dict[str, float] | None = None
 
 
 @dataclass(frozen=True)
@@ -128,6 +129,7 @@ def prepare_train_tables(
     mode: str = "B2",
     drop_descendants: set[str] | frozenset[str] | None = None,
     dt_min: float = 1.390,
+    dt_by_embryo: dict[str, float] | None = None,
 ) -> TrainTables:
     """Slice training embryos, apply same-frame centering if `frame=='centered'`, flag late divisions,
     and optionally remove P2 holdout descendants (while keeping holdout roots in training)."""
@@ -167,6 +169,7 @@ def prepare_train_tables(
         frame=frame,
         mode=mode,
         holdout_descendants=desc_set,
+        dt_by_embryo=dt_by_embryo,
     )
 
 

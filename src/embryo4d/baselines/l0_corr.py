@@ -11,7 +11,7 @@ from scipy.spatial.distance import cdist
 from embryo4d.baselines.base import B2TestInputs, SAMPLE_COLUMNS
 from embryo4d.baselines.l0 import resolve_phase
 from embryo4d.baselines.l0_causal import L0CausalGenerator
-from embryo4d.eval.constants import STAGES_MIN, select_eval_frames
+from embryo4d.eval.constants import FRAME_TOL_MIN, STAGES_MIN, select_eval_frames
 
 KERNEL_JITTER = 1e-10
 DIRECTION_MIN_NORM = 1e-9
@@ -47,7 +47,7 @@ def _kernel(distances, ell):
 class L0CorrGenerator(L0CausalGenerator):
     def __init__(
         self, structure: str, inflate: bool = False, fixed_params: dict | None = None, audit: list | None = None,
-        *, stages=STAGES_MIN,
+        *, stages=STAGES_MIN, tol_min=FRAME_TOL_MIN,
     ) -> None:
         if structure not in {"none", "kernel", "linear"}:
             raise ValueError(f"unknown correlation structure: {structure!r}")
@@ -56,11 +56,20 @@ class L0CorrGenerator(L0CausalGenerator):
         self.inflate = inflate
         self.fixed_params = fixed_params
         self.stages = tuple(stages)
+        self.tol_min = tol_min
+
+    def __getstate__(self) -> dict:
+        state = self.__dict__.copy()
+        if state.get("tol_min") == FRAME_TOL_MIN:
+            # Preserve the serialized payload of default fits.
+            state.pop("tol_min")
+        return state
 
     def __setstate__(self, state) -> None:
         self.__dict__.update(state)
-        # Previously frozen Du fits predate configurable stages.
+        # Previously frozen fits may predate configurable stages or tolerance.
         self.__dict__.setdefault("stages", STAGES_MIN)
+        self.__dict__.setdefault("tol_min", FRAME_TOL_MIN)
 
     def fit(self, train_tables, registration, mode, frame) -> None:
         super().fit(train_tables, registration, mode, frame)
@@ -70,7 +79,9 @@ class L0CorrGenerator(L0CausalGenerator):
         elif self.fixed_params is not None:
             params = self.fixed_params
         else:
-            params, diagnostics = estimate_corr_params(self, train_tables, self.structure, stages=self.stages)
+            params, diagnostics = estimate_corr_params(
+                self, train_tables, self.structure, stages=self.stages, tol_min=self.tol_min,
+            )
         if set(params["share"]) != set(self.stages):
             raise ValueError("corr_params share keys must match configured stages (STAGES_MIN by default)")
         self.corr_params = {"share": dict(params["share"]), "ell": params["ell"]}
@@ -167,9 +178,9 @@ def _empirical_moments(chols, residuals):
     return (white @ white.T) / 3
 
 
-def _collect_stage_units(gen, train_tables, structure, stages=STAGES_MIN):
+def _collect_stage_units(gen, train_tables, structure, stages=STAGES_MIN, tol_min=FRAME_TOL_MIN):
     traj = train_tables.trajectories
-    frames = select_eval_frames(traj, stages=stages)
+    frames = select_eval_frames(traj, stages=stages, tol_min=tol_min)
     nonnegative = traj.loc[traj["t_min"] >= 0.0]
     t0_cells = set()
     for embryo, group in nonnegative.groupby("embryo", sort=True):
@@ -291,10 +302,10 @@ def _fit_stage(units, empirical_scale, structure, lengths, force_zero):
     return fitted
 
 
-def estimate_corr_params(gen, train_tables, structure, stages=STAGES_MIN):
+def estimate_corr_params(gen, train_tables, structure, stages=STAGES_MIN, tol_min=FRAME_TOL_MIN):
     """Estimate shares (and the kernel length) using only the supplied training split."""
     lengths = LENGTH_GRID if structure == "kernel" else (None,)
-    stage_units = _collect_stage_units(gen, train_tables, structure, stages=stages)
+    stage_units = _collect_stage_units(gen, train_tables, structure, stages=stages, tol_min=tol_min)
     stages_by_length = {ell: {} for ell in lengths}
     loss_by_length = dict.fromkeys(lengths, 0.0)
     reasons, pairs, counts = {}, {}, {}

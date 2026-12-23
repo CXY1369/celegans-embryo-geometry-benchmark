@@ -125,6 +125,7 @@ class L0Generator(BaseGenerator):
             events_df=train_tables.events,
             last_frames=train_tables.last_frames,
             dt_min=self.dt_min,
+            dt_by_embryo=train_tables.dt_by_embryo,
         )
 
         # Identify late_unconfirmed divisions so they are treated as censored in training phase calculation

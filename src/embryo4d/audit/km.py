@@ -131,6 +131,7 @@ def prepare_cell_survival_records(
     last_n_frames: int = 2,
     exclude_fate_conflict: bool = False,
     fate_h_map: dict[str, str] | None = None,
+    dt_by_embryo: dict[str, float] | None = None,
 ) -> pd.DataFrame:
     """Attach censoring status and duration to every cell instance with observed birth (`birth_t_min` finite).
 
@@ -140,6 +141,7 @@ def prepare_cell_survival_records(
     - Right-censored (`recording_end`, `no_daughters`, `late_unconfirmed`, or excluded `fate_conflict`):
       event = False, duration = `(end_frame - birth_frame + 0.5) * dt_min`
       (= last observed intact frame time `t_last - birth_t_min`, since `birth_t_min = (birth_frame - 0.5 - frame_t0)*dt_min`).
+    A supplied dt_by_embryo replaces the scalar only in the right-censoring formula.
     """
     flagged = flag_division_events(
         events_df,
@@ -181,11 +183,14 @@ def prepare_cell_survival_records(
     # birth_t_min = (birth_frame - 0.5 - frame_t0) * dt_min
     # last_frame_t_min = (end_frame - frame_t0) * dt_min
     # => last_frame_t_min - birth_t_min = (end_frame - birth_frame + 0.5) * dt_min
+    censor_dt = float(dt_min)
+    if dt_by_embryo is not None:
+        censor_dt = np.array([dt_by_embryo[e] for e in df["embryo"]], dtype=np.float64)
     cens_dur = (
         df["end_frame"].to_numpy(dtype=np.float64)
         - df["birth_frame"].to_numpy(dtype=np.float64)
         + 0.5
-    ) * float(dt_min)
+    ) * censor_dt
 
     duration = np.where(
         is_confirmed_event,
@@ -227,6 +232,7 @@ def compute_cycle_km_table(
     last_n_frames: int = 2,
     exclude_fate_conflict: bool = False,
     fate_h_map: dict[str, str] | None = None,
+    dt_by_embryo: dict[str, float] | None = None,
 ) -> pd.DataFrame:
     """Compute per-cell Kaplan-Meier median cycle table (`data/derived/m1/cycle_km.csv`)."""
     last_frames = compute_embryo_last_frames(traj_df)
@@ -238,6 +244,7 @@ def compute_cycle_km_table(
         last_n_frames=last_n_frames,
         exclude_fate_conflict=exclude_fate_conflict,
         fate_h_map=fate_h_map,
+        dt_by_embryo=dt_by_embryo,
     )
 
     naive_map: dict[str, tuple[float, int]] = {}
@@ -300,6 +307,7 @@ def compute_training_km_cycles(
     events_df: pd.DataFrame,
     last_frames: dict[str, int],
     dt_min: float = 1.390,
+    dt_by_embryo: dict[str, float] | None = None,
 ) -> tuple[dict[str, float], dict[tuple[str, int], float], dict[str, float], dict[int, float]]:
     """Compute KM median cycle durations strictly from a training split (for L0 and R phase mapping).
 
@@ -315,6 +323,7 @@ def compute_training_km_cycles(
         last_frames=last_frames,
         dt_min=dt_min,
         last_n_frames=2,
+        dt_by_embryo=dt_by_embryo,
     )
     obs = surv_df[surv_df["km_observed_birth"]].copy()
 

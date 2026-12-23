@@ -27,7 +27,7 @@ from embryo4d.baselines.base import (
 from embryo4d.baselines.l0_causal import L0CausalGenerator
 from embryo4d.baselines.l0_corr import L0CorrGenerator
 from embryo4d.baselines.reference_r import ReferenceRGenerator
-from embryo4d.eval.constants import STAGES_MIN, compute_rs_tables, make_sample_seeds, select_eval_frames
+from embryo4d.eval.constants import FRAME_TOL_MIN, STAGES_MIN, compute_rs_tables, make_sample_seeds, select_eval_frames
 from embryo4d.eval.cv_inner import CV_I0
 from embryo4d.eval.membrane_free import Arm, SourceTables, sample_arms, score_samples, stage_edges
 from embryo4d.eval.metrics import compute_full_vector_p3_stage, compute_local_knn_p3_stage
@@ -195,8 +195,10 @@ class _Evaluated:
     samples: dict = field(default_factory=dict)
 
 
-def _prepare_query(tables: du.DuEmbryo, graph_means, stages=STAGES_MIN, *, edges=None) -> _Query:
-    frames = select_eval_frames(tables.traj_df, stages=stages).sort_values("stage_min")
+def _prepare_query(
+    tables: du.DuEmbryo, graph_means, stages=STAGES_MIN, *, edges=None, tol_min=FRAME_TOL_MIN,
+) -> _Query:
+    frames = select_eval_frames(tables.traj_df, stages=stages, tol_min=tol_min).sort_values("stage_min")
     schedule = [(int(r.stage_min), int(r.frame), float(r.t_min)) for r in frames.itertuples(index=False)]
     inputs = build_b2_test_inputs(tables.embryo, tables.traj_df, tables.cells_df, tables.events_df,
                                   schedule, frame="centered")
