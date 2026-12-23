@@ -21,6 +21,7 @@ from embryo4d.eval.runner import _extract_true_stage_positions
 from embryo4d.events.lineage import parse_cell_name
 from embryo4d.manifest import sha256_file
 from . import cmap, cmap_run, du2019, du_confirm, du_roll, du_uncompressed, du_uncompressed_posthoc, zenodo50_synth
+from .cmap_version import V2, V2_DEPENDENCIES
 from .du_uncompressed_synth import FALLBACK_CHILDREN
 from .zenodo50 import _END_POINTS, _parse_strict, fit_diagnostics
 
@@ -57,12 +58,16 @@ A_NOTE = ("既往合成归因里拟合得到的边际使独立臂变好约 0.024
           "本次是否同因未验证，不据此外推")
 
 
-def _read_json(path):
-    return _parse_strict(cmap.checked_path(path).read_bytes())
+def _path(path, *, output=False, version=None):
+    return cmap.version_path(path, output=output, version=version)
 
 
-def _write(path, data):
-    path = cmap.checked_path(path, output=True)
+def _read_json(path, *, version=None):
+    return _parse_strict(_path(path, version=version).read_bytes())
+
+
+def _write(path, data, *, version=None):
+    path = _path(path, output=True, version=version)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o600)
     with os.fdopen(fd, "wb") as stream:
@@ -73,18 +78,18 @@ def _write(path, data):
     return path
 
 
-def _write_json(path, data):
+def _write_json(path, data, *, version=None):
     data = du_confirm._canonical_json(data)
     _parse_strict(data)
-    return _write(path, data)
+    return _write(path, data, version=version)
 
 
-def _hash(path):
-    return sha256_file(cmap.checked_path(path))
+def _hash(path, *, version=None):
+    return sha256_file(_path(path, version=version))
 
 
-def _digests(folder, names):
-    return {name: _hash(folder / name) for name in names}
+def _digests(folder, names, *, version=None):
+    return {name: _hash(folder / name, version=version) for name in names}
 
 
 def _source_output(out_dir):
@@ -161,6 +166,77 @@ def build_source(*, out_dir=SOURCE_DIR, root=du_uncompressed.RAW_DIR, embryos=du
     return _write_json(out / "source.json", {**_provenance(checks), **result, "seconds": perf_counter() - start})
 
 
+def _v2_source_provenance(version):
+    return dict(commit=_git("rev-parse", "HEAD"),
+                dependencies_sha256=_digests(cmap.REPO_ROOT, V2_DEPENDENCIES, version=version),
+                sampling_seed_sha256=sha256(cmap_run.seed_table(version=version).to_csv(index=False).encode()).hexdigest())
+
+
+def _source_directory_v2(out, version):
+    if version.name != "v2":
+        raise ValueError("Scenario source requires v2")
+    if out == version.checks_dir / "scenario_source":
+        return "registered"
+    if out.name == "scenario_source" and out.parent.parent == version.dev_dir:
+        return "development"
+    raise ValueError("Unexpected v2 scenario source directory")
+
+
+def build_source_v2(out_dir, *, root=du_uncompressed.RAW_DIR, version=V2):
+    out = _path(out_dir, output=True, version=version)
+    root = _path(root, version=version)
+    mode = _source_directory_v2(out, version)
+    if (root == du_uncompressed.RAW_DIR) != (version.base_dir == V2.base_dir):
+        raise ValueError("Du root and v2 output configuration must match")
+    out.mkdir(exist_ok=False)
+    start = perf_counter()
+    result = dict(_v2_source_provenance(version), version=version.name, mode=mode, passed=False)
+    try:
+        if not version.source_expected or version.source_expected.keys() != set(SOURCE_FILES[:2]):
+            raise ValueError("expected_source_digest_missing")
+        archive = _path(root / "WT-uncompressed.7z", version=version)
+        result["archive_sha256"] = _hash(archive, version=version)
+        if result["archive_sha256"] != du_uncompressed.ARCHIVE_SHA256:
+            raise ValueError("archive_digest")
+        members = du_uncompressed.archive_member_hashes(archive)
+        result["archive_members"] = sorted(members)
+        result["archive_member_sha256"] = members
+        if set(members) != {f"{embryo}.txt" for embryo in du_uncompressed.ALL}:
+            raise ValueError("archive_members")
+        result["input_sha256"] = _digests(root / "extracted", sorted(members), version=version)
+        if result["input_sha256"] != members:
+            raise ValueError("track_digest")
+        result.update(_build_source(out, root=root, embryos=du_uncompressed.ALL))
+        result["files"] = _digests(out, SOURCE_FILES[:2], version=version)
+        if result["files"] != version.source_expected:
+            raise ValueError("source_content_digest")
+        result["passed"] = True
+    except ValueError as error:
+        known = {"expected_source_digest_missing", "archive_digest", "archive_members",
+                 "track_digest", "source_content_digest"}
+        result["error"] = str(error) if str(error) in known else type(error).__name__
+    except Exception as error:
+        result["error"] = type(error).__name__
+    result["seconds"] = perf_counter() - start
+    _write_json(out / "source.json", result, version=version)
+    return result
+
+
+def _verify_source_v2(out, *, version):
+    mode = _source_directory_v2(out, version)
+    files = _digests(out, SOURCE_FILES, version=version)
+    science = {name: files[name] for name in SOURCE_FILES[:2]}
+    record = _read_json(out / "source.json", version=version)
+    if (not version.source_expected or science != version.source_expected or record.get("files") != science
+            or record.get("version") != version.name or record.get("mode") != mode or record.get("passed") is not True):
+        raise ValueError("Scenario source input or provenance mismatch")
+    if mode == "registered":
+        frozen = _read_json(out.parent / "source_digest_v2.json", version=version)
+        if frozen != files:
+            raise ValueError("Frozen scenario source digest mismatch")
+    return files
+
+
 @dataclass
 class _Lookups:
     fallback_counts: Counter
@@ -221,20 +297,24 @@ class Source:
         return self._fallback(parse_cell_name(cell).inferred_mother, t, log, visited)
 
 
-def load_source(out_dir=SOURCE_DIR) -> Source:
-    out = cmap.checked_path(out_dir)
-    if out == SOURCE_DIR:
-        _check_source_digest(CHECKS_DIR)
-    record = _read_json(out / "source.json")
-    if record.get("passed") is not True or record.get("files") != _digests(out, SOURCE_FILES[:2]):
+def load_source(out_dir=None, *, version=None) -> Source:
+    checks = CHECKS_DIR if version is None else version.checks_dir
+    registered = checks / "scenario_source"
+    out = _path(registered if out_dir is None else out_dir, version=version)
+    if version is not None and version.name == "v2":
+        _verify_source_v2(out, version=version)
+    elif out == registered:
+        _check_source_digest(checks)
+    record = _read_json(out / "source.json", version=version)
+    if record.get("passed") is not True or record.get("files") != _digests(out, SOURCE_FILES[:2], version=version):
         raise ValueError("Source file digest or status mismatch")
-    x = pd.read_csv(cmap.checked_path(out / "X.csv"), dtype={"source": int, "cell": str, "j": int},
+    x = pd.read_csv(_path(out / "X.csv", version=version), dtype={"source": int, "cell": str, "j": int},
                     keep_default_na=False, converters={column: float for column in cmap.BODY})
     if (list(x.columns) != X_COLUMNS or x.empty or x[["source", "cell", "j"]].duplicated().any()
             or not x.source.between(1, 10).all() or (x.j < 0).any()
             or not x.cell.str.len().gt(0).all() or not np.isfinite(x[cmap.BODY].to_numpy(dtype=float)).all()):
         raise ValueError("Invalid frozen source rows")
-    return Source(x, _read_json(out / "fit.json"))
+    return Source(x, _read_json(out / "fit.json", version=version))
 
 
 @dataclass(frozen=True)
@@ -247,16 +327,22 @@ class Skeleton:
     frames: dict[int, tuple[str, ...]]
 
 
-def skeleton(*, root=cmap.RAW_DIR, names_path=NAMES_PATH) -> dict[str, Skeleton]:
-    root = cmap.checked_path(root)
+def skeleton(*, root=cmap.RAW_DIR, names_path=None, version=None) -> dict[str, Skeleton]:
+    root = _path(root, version=version)
+    options = {} if version is None else {"version": version}
     if root == cmap.RAW_DIR:
-        cmap.verify_manifest()
-    names = _read_json(names_path)
+        cmap.verify_manifest(**options)
+    if names_path is None:
+        names_path = NAMES_PATH if version is None else version.checks_dir / "names.json"
+    names = _read_json(names_path, version=version)
+    if version is not None and version.name == "v2" and names.get("version") != version.name:
+        raise ValueError("CMap names preflight version mismatch")
     if names.get("passed") is not True:
         raise ValueError("CMap names preflight did not pass")
     result = {}
+    group_of = cmap_run.GROUP_OF if version is None else version.group_of
     for e in cmap.EVAL:
-        filtered = cmap.read_names(e, root=root)
+        filtered = cmap.read_names(e, root=root, **options)
         if filtered.anomalies:
             raise ValueError(f"{e}: name preflight anomalies")
         frame_t0, traj = cmap.name_frames(e, filtered)
@@ -266,7 +352,7 @@ def skeleton(*, root=cmap.RAW_DIR, names_path=NAMES_PATH) -> dict[str, Skeleton]
         if frame_t0 != expected["frame_t0"] or current != prior or any("frame" not in row for row in current.values()):
             raise ValueError(f"{e}: skeleton differs from name preflight")
         frames = {int(f): tuple(sorted(cells)) for f, cells in traj.loc[traj.t_min >= 0].groupby("frame").cell}
-        result[e] = Skeleton(e, cmap_run.SERIAL[e], cmap_run.GROUP_OF[e], cmap.DT[e], frame_t0, frames)
+        result[e] = Skeleton(e, cmap_run.SERIAL[e], group_of[e], cmap.DT[e], frame_t0, frames)
     return result
 
 
@@ -277,7 +363,10 @@ class Dataset:
     notes: dict
 
 
-def _items(structure):
+def _items(structure, *, version=None):
+    if version is not None:
+        group_of = version.group_of
+        structure = {e: replace(item, group=group_of[e]) for e, item in structure.items()}
     return sorted(structure.values(), key=lambda item: item.serial)
 
 
@@ -309,16 +398,16 @@ def _axes(item, frames, theta):
     return du2019.DuAxes(item.embryo, item.frame_t0, [item.frame_t0], np.eye(3), trajectory)
 
 
-def make_null(seed, source, skeleton, *, noise=True) -> Dataset:
+def make_null(seed, source, skeleton, *, noise=True, version=None) -> Dataset:
     rng = np.random.default_rng(seed)
     log = _Lookups.empty()
     offsets = {}
-    for item in _items(skeleton):
+    for item in _items(skeleton, version=version):
         roster = _roster(item)
         offsets[item.embryo] = dict(zip(roster, rng.normal(0., 2., (len(roster), 3)), strict=True))
     theta = _rolls(rng, skeleton)
     axes = {}
-    for item in _items(skeleton):
+    for item in _items(skeleton, version=version):
         e = item.embryo
         draws = iter(rng.normal(0., .3, (sum(map(len, item.frames.values())), 3)))
         frames = {}
@@ -336,12 +425,12 @@ def _rng(*words):
     return np.random.default_rng(np.random.SeedSequence(words))
 
 
-def make_b(seed, source, skeleton) -> Dataset:
+def make_b(seed, source, skeleton, *, version=None) -> Dataset:
     assignment = _rng(seed, 0).permutation(10) + 1
     theta = _rolls(_rng(seed, 1), skeleton)
     log = _Lookups.empty()
     axes, allocation, counts, totals = {}, {}, {}, {}
-    for item in _items(skeleton):
+    for item in _items(skeleton, version=version):
         e, k = item.embryo, item.serial
         allocation[e] = int(assignment[k - 1])
         cells = _roster(item)
@@ -376,15 +465,23 @@ def _thaw(record):
     return gen
 
 
-def make_a(seed, source, skeleton) -> Dataset:
+def make_a(seed, source, skeleton, *, version=None, check_tables=False) -> Dataset:
     gen = _thaw(source.fit)
     theta = _rolls(_rng(seed, 9, 2), skeleton)
     log = _Lookups.empty()
     axes, missing = {}, {}
-    for item in _items(skeleton):
+    for item in _items(skeleton, version=version):
         e, k = item.embryo, item.serial
         zeros = {f: np.zeros((len(cells), 3)) for f, cells in item.frames.items()}
-        lifespans = cmap.tables(_axes(item, zeros, lambda t: 0.), dt={e: item.dt}).cells_df
+        roster_axes = _axes(item, zeros, lambda t: 0.)
+        # Lifespans depend on the roster and clock. In development, reserve the
+        # adapter call for the finished synthetic trajectory.
+        if check_tables:
+            lifespans = cmap.build_embryo_cells_and_events(
+                e, roster_axes.traj_df, roster_axes.frame_t0, dt_min=item.dt,
+            ).cells_df
+        else:
+            lifespans = cmap.tables(roster_axes, dt={e: item.dt}).cells_df
         initial = set(item.frames[item.frame_t0])
         cells = _roster(item)
         independent = dict(zip(cells, _rng(seed, k, 0).standard_normal((len(cells), 3)), strict=True))
@@ -415,24 +512,27 @@ def make_a(seed, source, skeleton) -> Dataset:
                 points.append(mu + factor @ latent)
             frames[f] = points
         axes[e] = _axes(item, frames, theta[e])
+        if check_tables:
+            cmap.tables(axes[e], dt={e: item.dt})
     return Dataset(axes, theta, dict(**log.notes(), missing_birth_fallbacks=missing))
 
 
-def run_dataset(dataset, *, dt=None, angles_by_group=None) -> dict:
+def run_dataset(dataset, *, dt=None, angles_by_group=None, version=None) -> dict:
     start = perf_counter()
     try:
-        seeds = cmap_run.seed_table()
+        options = {} if version is None else {"version": version}
+        seeds = cmap_run.seed_table(**options)
         if set(dataset.axes) != set(cmap.EVAL):
             raise ValueError("Incomplete CMap synthetic cohort")
-        folds = cmap_run.folds(dataset.axes)
-        if len(folds) != 5 or sorted(chain.from_iterable(f.scored for f in folds)) != sorted(cmap.EVAL):
-            raise ValueError("Incomplete CMap synthetic folds")
+        folds = cmap_run.folds(cmap.EVAL, **options)
+        cmap_run.check_folds(folds, cmap.EVAL, version)
         records = [
             cmap_run.run_fold(f, dataset.axes, seeds=seeds, dt=dt,
                               angles=None if angles_by_group is None else angles_by_group[f.group],
-                              describe=False).record for f in folds
+                              describe=False, **options).record for f in folds
         ]
-        stats = cmap_run.aggregate(records)
+        stats = (cmap_run.aggregate(records, eligible=cmap.EVAL, version=version)
+                 if version is not None and version.name == "v2" else cmap_run.aggregate(records))
         if not all(math.isfinite(stats[key]["mean_diff"]) for key in _END_POINTS):
             raise ValueError("Nonfinite synthetic statistic")
         return dict(stats, status=cmap_run.status(stats["local_um"]), fold_fit={
@@ -440,22 +540,44 @@ def run_dataset(dataset, *, dt=None, angles_by_group=None) -> dict:
                              n_donors=len(r["donors"]), seconds=r["seconds"]) for r in records
         }, model_seconds=perf_counter() - start)
     except Exception as error:
+        if version is not None and version.name == "v2":
+            return dict(passed=False, error=type(error).__name__, status="不可计算")
         return dict(_failure(error), status="不可计算")
 
 
-def _recovery_skeleton(items):
+def _recovery_skeleton(items, *, version=None):
     first = _items(items)[0]
-    return {e: replace(item, dt=first.dt, frame_t0=first.frame_t0, frames=first.frames) for e, item in items.items()}
+    group_of = cmap_run.GROUP_OF if version is None else version.group_of
+    return {e: replace(item, dt=first.dt, frame_t0=first.frame_t0, frames=first.frames,
+                       group=item.group if version is None else group_of[e]) for e, item in items.items()}
 
 
-def _recover(source, items):
-    dataset = make_null(RECOVERY_SEED, source, _recovery_skeleton(items), noise=False)
+def recovery_keys(*, version=None):
+    groups = cmap.GROUPS if version is None else version.groups
+    return {(group, stage, embryo) for group in groups for stage in STAGES_MIN for embryo in cmap.EVAL}
+
+
+def validate_recovery(records, *, version=None):
+    records = list(records)
+    keys = [row[:3] for row in records]
+    errors = [error for *_, error in records if math.isfinite(error)]
+    failures = [dict(group=g, stage=s, embryo=e, error=error if math.isfinite(error) else None)
+                for g, s, e, error in records if not math.isfinite(error) or error >= .1]
+    passed = not failures and len(keys) == len(set(keys)) and set(keys) == recovery_keys(version=version)
+    return dict(passed=passed, n=len(records), errors_deg=_quantiles(errors), max_error_deg=max(errors, default=None),
+                failures=failures, **({} if passed else {"error": "恢复夹具未满足角误差门槛或角度项数"}))
+
+
+def _recover(source, items, *, version=None):
+    options = {} if version is None else {"version": version}
+    seed = RECOVERY_SEED if version is None else version.recovery_seed
+    dataset = make_null(seed, source, _recovery_skeleton(items, **options), noise=False, **options)
     selected = {e: select_eval_frames(a.traj_df, tol_min=TOL).set_index("stage_min").t_min
                 for e, a in dataset.axes.items()}
-    errors, failures = [], []
-    for fold in cmap_run.folds(dataset.axes):
+    records = []
+    for fold in cmap_run.folds(dataset.axes, **options):
         fitted = cmap_run.fold_angles({e: dataset.axes[e] for e in fold.donors},
-                                      {e: dataset.axes[e] for e in fold.scored})
+                                      {e: dataset.axes[e] for e in fold.scored}, **options)
         for stage in STAGES_MIN:
             estimate = fitted.donor_nodes | fitted.held
             raw = {e: -dataset.theta[e](selected[e][stage]) for e in estimate}
@@ -463,13 +585,8 @@ def _recover(source, items):
             for e, nodes in estimate.items():
                 expected = du_roll.wrap(raw[e] - gauge)
                 error = abs(du_roll.wrap(nodes[stage] - expected))
-                errors.append(error)
-                if error >= .1:
-                    failures.append(dict(group=fold.group, stage=stage, embryo=e, error=error))
-    passed = not failures and len(errors) == 800
-    return dict(passed=passed, n=len(errors), errors_deg=_quantiles(errors),
-                max_error_deg=max(errors), failures=failures, notes=dataset.notes,
-                **({} if passed else {"error": "恢复夹具未满足角误差门槛或角度项数"}))
+                records.append((fold.group, stage, e, error))
+    return dict(validate_recovery(records, **options), notes=dataset.notes)
 
 
 def _failure(error):

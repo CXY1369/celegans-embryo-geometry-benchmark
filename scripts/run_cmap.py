@@ -28,16 +28,19 @@ SOURCE_FILES = (
 CHIRALITY_PAIRS = (("ABal", "ABar"), ("ABpl", "ABpr"))
 
 
-def provenance(manifest_sha256=None):
+def provenance(manifest_sha256=None, *, version=None):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=cmap.REPO_ROOT, text=True).rstrip("\n")
 
+    files = SOURCE_FILES if version is None or version.name == "v1" else (
+        *SOURCE_FILES, "src/embryo4d/external/cmap_version.py", "scripts/run_cmap_v2.py",
+    )
     return {
         "git_head": git("rev-parse", "HEAD"),
         "git_status_short": git("status", "--short"),
         "manifest_sha256": manifest_sha256,
         "row_rule": cmap.ROW_RULE,
-        "source_sha256": {name: sha256_file(cmap.checked_path(cmap.REPO_ROOT / name)) for name in SOURCE_FILES},
+        "source_sha256": {name: sha256_file(cmap.version_path(cmap.REPO_ROOT / name, version=version)) for name in files},
     }
 
 
@@ -78,12 +81,16 @@ def missing_births(embryo, frame_t0, traj, stages):
     return missing
 
 
-def fold_checks(names, *, groups=cmap.GROUPS, excluded=None):
+def fold_checks(names, *, groups=None, excluded=None, version=None):
+    if groups is None:
+        groups = cmap.GROUPS if version is None else version.groups
     eligible = {e: stages for e, stages in names.items() if e != excluded}
     stages = tuple(next(iter(eligible.values()), {}))
     folds = {}
     for group, embryos in groups.items():
         held = [e for e in embryos if e in eligible]
+        if not held and version is not None and version.name == "v2":
+            continue
         donors = [e for e in eligible if e not in embryos]
         n = len(donors)
         thresholds = {"a": ceil((n - 1) / 2), "b": ceil(n / 2)}
@@ -126,8 +133,11 @@ def _names_summary(filtered):
     }
 
 
-def _check_names(root, checks_dir, result):
-    path = cmap.checked_path(checks_dir / "open.json")
+def _check_names(root, checks_dir, result, *, version=None):
+    options = {} if version is None else {"version": version}
+    path = cmap.version_path(checks_dir / "open.json", version=version)
+    if version is not None and version.name == "v2" and path != checks_dir / "open.json":
+        raise cmap.CmapFormatError(path, 0, "result_path")
     try:
         raw = path.read_bytes()
         opened = _load_json(raw)
@@ -136,7 +146,10 @@ def _check_names(root, checks_dir, result):
     result["open_sha256"] = sha256(raw).hexdigest()
     if opened.get("passed") is not True:
         raise cmap.CmapFormatError(path, 0, "open_result_failed")
-    for field in ("manifest_sha256", "row_rule", "source_sha256"):
+    fields = ("manifest_sha256", "row_rule", "source_sha256")
+    if version is not None and version.name == "v2":
+        fields = (*fields, "version")
+    for field in fields:
         if field not in opened or opened[field] != result[field]:
             raise cmap.CmapFormatError(path, 0, "open_result_inputs_changed")
 
@@ -145,7 +158,7 @@ def _check_names(root, checks_dir, result):
     errors = result["errors"]
     for embryo in cmap.EVAL:
         try:
-            filtered = cmap.read_names(embryo, root=root)
+            filtered = cmap.read_names(embryo, root=root, **options)
         except cmap.CmapFormatError as error:
             errors.append(_reason(error.file, error.category, error.line))
             continue
@@ -178,14 +191,15 @@ def _check_names(root, checks_dir, result):
             by_frame = _rosters(traj)
             rosters[embryo] = {stage: by_frame[row["frame"]] for stage, row in selected.items()}
     if len(rosters) == len(cmap.EVAL):
-        folds = result["fold_checks"] = fold_checks(rosters)
+        folds = result["fold_checks"] = fold_checks(rosters, **options)
         errors.extend(_reason(group, "fold_overlap") for group, fold in folds["folds"].items()
                       if not fold.get("passed", False))
-        result["single_exclusions"] = {e: fold_checks(rosters, excluded=e) for e in cmap.EVAL}
+        result["single_exclusions"] = {e: fold_checks(rosters, excluded=e, **options) for e in cmap.EVAL}
 
 
-def _open_record(embryo, root, expected, errors):
-    filtered = cmap.read_coordinates(embryo, root=root)
+def _open_record(embryo, root, expected, errors, *, version=None):
+    options = {} if version is None else {"version": version}
+    filtered = cmap.read_coordinates(embryo, root=root, **options)
     record = {
         "per_file": filtered.counts,
         "rejected_names": filtered.rejected,
@@ -249,15 +263,16 @@ def _open_record(embryo, root, expected, errors):
     return record
 
 
-def _sample04(errors):
-    with cmap.checked_path(TRAJECTORIES).open(encoding="utf-8", newline="") as stream:
+def _sample04(errors, *, version=None):
+    options = {} if version is None else {"version": version}
+    with cmap.version_path(TRAJECTORIES, version=version).open(encoding="utf-8", newline="") as stream:
         derived = pd.read_csv(stream, usecols=["embryo", "cell", "frame", *cmap.BODY])
     derived = derived[derived.embryo == "Sample04"].dropna(subset=cmap.BODY)
     results = {}
     for frame in (5, 30):
         file = cmap._filename("Sample04", frame)
-        path = cmap.checked_path(cmap.SAMPLE04_DIR / file)
-        filtered = cmap.read_sample04(frame)
+        path = cmap.version_path(cmap.SAMPLE04_DIR / file, version=version)
+        filtered = cmap.read_sample04(frame, **options)
         if filtered.anomalies:
             errors.extend(_reason(file, category, line) for file, line, category in filtered.anomalies)
         actual = filtered.kept
@@ -280,17 +295,22 @@ def _sample04(errors):
     return results
 
 
-def _check_open(root, result):
-    path = cmap.checked_path(REFERENCE)
-    if sha256_file(path) != REFERENCE_SHA256:
+def _check_open(root, result, *, version=None):
+    options = {} if version is None else {"version": version}
+    reference_path = REFERENCE if version is None else version.checks_dir / REFERENCE.name
+    expected_sha = REFERENCE_SHA256 if version is None else version.reference_sha256
+    path = cmap.version_path(reference_path, version=version)
+    if version is not None and version.name == "v2" and path != reference_path:
+        raise cmap.CmapFormatError(path, 0, "reference_path")
+    if sha256_file(path) != expected_sha:
         raise cmap.CmapFormatError(path, 0, "reference_digest")
     reference = _load_json(path.read_bytes())
     errors = result["errors"]
-    result["reference_sha256"] = REFERENCE_SHA256
+    result["reference_sha256"] = expected_sha
     records = result["embryos"] = {}
     for embryo in cmap.OPEN:
-        records[embryo] = _open_record(embryo, root, reference["embryos"][embryo], errors)
-    result["sample04"] = _sample04(errors)
+        records[embryo] = _open_record(embryo, root, reference["embryos"][embryo], errors, **options)
+    result["sample04"] = _sample04(errors, **options)
 
 
 def run_check(check, *, root=cmap.RAW_DIR, checks_dir=CHECKS_DIR):

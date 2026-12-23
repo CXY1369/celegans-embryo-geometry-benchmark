@@ -20,6 +20,7 @@ from embryo4d.events.lineage import build_embryo_cells_and_events, parse_cell_na
 from embryo4d.manifest import sha256_file
 from embryo4d.registration.body_axes import FOUR_CELLS, compute_body_axis_transform, find_t0_and_axis_frames
 
+from .cmap_version import V2
 from .du2019 import (
     AxisGeometryError, DuAxes, DuEmbryo, DuTables, SealedDataError, _geometry_reason,
     chirality_pairs, concat_du,
@@ -59,8 +60,8 @@ class CmapFormatError(ValueError):
         super().__init__(f"{self.file}:{line}: {category}")
 
 
-def checked_path(path, *, output=False) -> Path:
-    forbidden = PROTECTED_RUNS + ((RAW_DIR, SAMPLE04_DIR, MARKER_PATH) if output else ())
+def checked_path(path, *, output=False, extra_protected=()) -> Path:
+    forbidden = PROTECTED_RUNS + tuple(extra_protected) + ((RAW_DIR, SAMPLE04_DIR, MARKER_PATH) if output else ())
     lexical = Path(os.path.abspath(path))
     if any(lexical.is_relative_to(p) for p in forbidden):
         raise CmapFormatError(lexical, 0, "protected_path")
@@ -73,9 +74,21 @@ def checked_path(path, *, output=False) -> Path:
     return actual
 
 
-def verify_manifest(root=RAW_DIR) -> str:
-    root = checked_path(root)
-    manifest = checked_path(MANIFEST)
+def version_path(path, *, output=False, version=None) -> Path:
+    if version is None or version.name == "v1":
+        return checked_path(path, output=output)
+    extra = (*V2.extra_protected, *version.extra_protected)
+    if output:
+        extra = (*extra, version.marker_path)
+    actual = checked_path(path, output=output, extra_protected=extra)
+    if actual != Path(os.path.abspath(path)):
+        raise CmapFormatError(path, 0, "symlink")
+    return actual
+
+
+def verify_manifest(root=RAW_DIR, *, version=None) -> str:
+    root = version_path(root, version=version)
+    manifest = version_path(MANIFEST, version=version)
     try:
         digest = sha256_file(manifest)
         if root == RAW_DIR and digest != MANIFEST_SHA256:
@@ -91,7 +104,7 @@ def verify_manifest(root=RAW_DIR) -> str:
 
         def files(directory):
             for entry in sorted(directory.iterdir()):
-                actual = checked_path(entry)
+                actual = version_path(entry, version=version)
                 if actual != entry:
                     raise CmapFormatError(entry, 0, "manifest_path")
                 if actual.is_dir():
@@ -106,7 +119,7 @@ def verify_manifest(root=RAW_DIR) -> str:
             difference = min(actual.keys() ^ expected.keys())
             raise CmapFormatError(difference, 0, "manifest_file_set")
         for name, path in actual.items():
-            if sha256_file(checked_path(path)) != expected[name]:
+            if sha256_file(version_path(path, version=version)) != expected[name]:
                 raise CmapFormatError(path, 0, "manifest_file_digest")
     except (OSError, UnicodeError):
         raise CmapFormatError(manifest, 0, "manifest_io") from None
@@ -140,6 +153,7 @@ class _Access:
     root: Path
     marker: Path
     marker_sha256: str
+    version_name: str = "v1"
 
 
 class StartupFailure(RuntimeError):
@@ -151,23 +165,30 @@ if hasattr(os, "register_at_fork"):
     os.register_at_fork(after_in_child=_ISSUED.clear)
 
 
-def open_once(lock_path, lock_sha256, *, marker_path=MARKER_PATH, root=RAW_DIR) -> _Access:
-    root = checked_path(root)
-    if os.path.islink(marker_path):
-        raise FileExistsError(marker_path)
-    marker = checked_path(marker_path)
+def open_once(lock_path, lock_sha256, *, marker_path=None, root=RAW_DIR, version=None) -> _Access:
+    base_dir = BASE_DIR if version is None else version.base_dir
+    registered_marker = MARKER_PATH if version is None else version.marker_path
+    if marker_path is None:
+        marker_path = registered_marker
+    root = version_path(root, version=version)
+    if version is None or version.name == "v1":
+        if os.path.islink(marker_path):
+            raise FileExistsError(marker_path)
+    marker = version_path(marker_path, version=version)
     if marker.is_relative_to(RAW_DIR) or marker.is_relative_to(root) or marker.is_relative_to(SAMPLE04_DIR):
         raise StartupFailure("The marker must be outside the raw data root")
     if root == RAW_DIR:
-        if marker != MARKER_PATH:
+        if marker != registered_marker:
             raise StartupFailure("Registered data require the registered marker")
         try:
             from . import cmap_final
 
-            cmap_final.verify_lock(lock_path, lock_sha256)
+            if version is None or version.name != "v2":
+                raise StartupFailure("Real CMap data require the v2 lock")
+            cmap_final.verify_lock(version_path(lock_path, version=version), lock_sha256, version=version)
         except Exception as error:
             raise StartupFailure(f"Lock verification failed: {error}") from error
-    elif marker == MARKER_PATH or marker.is_relative_to(BASE_DIR):
+    elif marker == registered_marker or any(marker.is_relative_to(p) for p in (base_dir, V2.base_dir)):
         raise StartupFailure("Fake roots require a marker outside the registered output directory")
     if not re.fullmatch(r"[0-9a-f]{64}", lock_sha256):
         raise ValueError("Invalid lock digest")
@@ -183,36 +204,39 @@ def open_once(lock_path, lock_sha256, *, marker_path=MARKER_PATH, root=RAW_DIR) 
         os.fsync(descriptor)
     finally:
         os.close(descriptor)
-    access = _Access(root, marker, sha256(data).hexdigest())
+    access = _Access(root, marker, sha256(data).hexdigest(), "v1" if version is None else version.name)
     _ISSUED.append(access)
     return access
 
 
-def _check_coordinate_access(embryo, access=None, root=RAW_DIR):
+def _check_coordinate_access(embryo, access=None, root=RAW_DIR, *, version=None):
     if embryo in OPEN:
         return
-    if embryo in EVAL and any(token is access for token in _ISSUED) and access.root == checked_path(root):
+    config_name = "v1" if version is None else version.name
+    if (embryo in EVAL and any(token is access for token in _ISSUED) and access.version_name == config_name
+            and access.root == version_path(root, version=version)):
         try:
-            if access.marker.is_file() and sha256_file(access.marker) == access.marker_sha256:
+            marker = version_path(access.marker, version=version)
+            if marker.is_file() and sha256_file(marker) == access.marker_sha256:
                 return
         except OSError:
             pass
     raise SealedDataError("coordinates are unavailable")
 
 
-def _read_file(path, *, header=HEADER, coordinates=False, access=None, root=None):
-    path = checked_path(path)
-    sample04 = any(path == checked_path(SAMPLE04_DIR / _filename("Sample04", f)) for f in (5, 30)) if (
+def _read_file(path, *, header=HEADER, coordinates=False, access=None, root=None, version=None):
+    path = version_path(path, version=version)
+    sample04 = any(path == version_path(SAMPLE04_DIR / _filename("Sample04", f), version=version) for f in (5, 30)) if (
         header == SAMPLE04_HEADER
     ) else False
     embryo = "Sample04" if sample04 else path.parent.name
     if not sample04 and header != HEADER:
         raise CmapFormatError(path, 0, "unsupported_header")
     if coordinates and not sample04:
-        root = checked_path(path.parent.parent if root is None else root)
+        root = version_path(path.parent.parent if root is None else root, version=version)
         if not path.is_relative_to(root / embryo):
             raise CmapFormatError(path, 0, "embryo_file")
-        _check_coordinate_access(embryo, access, root)
+        _check_coordinate_access(embryo, access, root, version=version)
     match = re.fullmatch(rf"{re.escape(embryo)}_([0-9]{{3}})_nucLoc\.csv", path.name)
     if not match:
         raise CmapFormatError(path, 0, "filename")
@@ -243,13 +267,13 @@ def _read_file(path, *, header=HEADER, coordinates=False, access=None, root=None
     return rows
 
 
-def _rows(embryo, *, coordinates: bool, root=RAW_DIR, access=None):
+def _rows(embryo, *, coordinates: bool, root=RAW_DIR, access=None, version=None):
     if coordinates:
-        _check_coordinate_access(embryo, access, root)
+        _check_coordinate_access(embryo, access, root, version=version)
     if embryo not in OPEN + EVAL:
         raise CmapFormatError("dataset", 0, "unknown_embryo")
-    root = checked_path(root)
-    directory = checked_path(root / embryo)
+    root = version_path(root, version=version)
+    directory = version_path(root / embryo, version=version)
     if directory != root / embryo:
         raise CmapFormatError(embryo, 0, "embryo_directory")
     try:
@@ -257,10 +281,10 @@ def _rows(embryo, *, coordinates: bool, root=RAW_DIR, access=None):
     except OSError:
         raise CmapFormatError(embryo, 0, "embryo_directory") from None
     for entry in entries:
-        path = checked_path(entry)
+        path = version_path(entry, version=version)
         if not path.is_relative_to(directory) or path != entry or not path.name.startswith(f"{embryo}_"):
             raise CmapFormatError(entry, 0, "embryo_file")
-        yield path.name, _read_file(path, coordinates=coordinates, access=access, root=root)
+        yield path.name, _read_file(path, coordinates=coordinates, access=access, root=root, version=version)
 
 
 def note_kind(note):
@@ -342,22 +366,22 @@ def apply_rules(embryo, rows, *, coordinates=False, voxel_um=VOXEL_UM) -> Filter
     return Filtered(pd.DataFrame(kept, columns=columns), counts, dict(rejected), anomalies, overlaps)
 
 
-def read_names(embryo, *, root=RAW_DIR) -> Filtered:
-    return apply_rules(embryo, _rows(embryo, root=root, coordinates=False))
+def read_names(embryo, *, root=RAW_DIR, version=None) -> Filtered:
+    return apply_rules(embryo, _rows(embryo, root=root, coordinates=False, version=version))
 
 
-def read_coordinates(embryo, *, root=RAW_DIR, access=None) -> Filtered:
-    return apply_rules(embryo, _rows(embryo, root=root, coordinates=True, access=access), coordinates=True)
+def read_coordinates(embryo, *, root=RAW_DIR, access=None, version=None) -> Filtered:
+    return apply_rules(embryo, _rows(embryo, root=root, coordinates=True, access=access, version=version), coordinates=True)
 
 
-def read_sample04(frame) -> Filtered:
+def read_sample04(frame, *, version=None) -> Filtered:
     if frame not in (5, 30):
         raise CmapFormatError("Sample04", 0, "unsupported_frame")
-    directory = checked_path(SAMPLE04_DIR)
+    directory = version_path(SAMPLE04_DIR, version=version)
     path = directory / _filename("Sample04", frame)
-    if checked_path(path) != path:
+    if version_path(path, version=version) != path:
         raise CmapFormatError(path, 0, "sample04_path")
-    rows = _read_file(path, header=SAMPLE04_HEADER, coordinates=True)
+    rows = _read_file(path, header=SAMPLE04_HEADER, coordinates=True, version=version)
     return apply_rules("Sample04", [(path.name, rows)], coordinates=True, voxel_um=0.25)
 
 
